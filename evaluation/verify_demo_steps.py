@@ -159,8 +159,11 @@ class DemoStepsVerifier:
         # 1A. Voice Chat Endpoint with WAV audio
         try:
             sample_wav = None
+            spoken_wav_path = Path("evaluation/dataset/wheat_yellow_rust_spoken.wav")
             known_wav_path = Path("tests/frontend_stress/wav_output/sine_1s_16k.wav")
-            if known_wav_path.exists():
+            if spoken_wav_path.exists():
+                sample_wav = spoken_wav_path.read_bytes()
+            elif known_wav_path.exists():
                 sample_wav = known_wav_path.read_bytes()
             else:
                 sample_wav = make_valid_wav_bytes(1.0, 16000)

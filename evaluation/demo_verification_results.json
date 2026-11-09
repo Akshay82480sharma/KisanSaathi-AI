@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-09T11:47:11.505360+00:00",
+  "timestamp": "2026-11-09T14:55:24.928136+00:00",
   "target": "app",
   "base_url": "http://127.0.0.1:8000",
   "all_passed": true,
   "verdict": "APPROVE",
-  "total_duration_s": 6.954,
+  "total_duration_s": 15.22,
   "steps": [
     {
       "step_number": 1,
       "name": "Step 1 & 2: Voice Greeting, Hindi Audio Query & ICAR Grounding",
       "description": "Exercise Hindi voice pipeline for wheat yellow rust, verify synthesized audio and ICAR citations",
       "passed": true,
-      "duration_s": 5.15,
+      "duration_s": 10.387,
       "subtests": [
         {
           "title": "1A. POST /api/v1/voice/chat (WAV In -> Playable WAV Out)",
@@ -19,18 +19,19 @@
           "details": {
             "status_code": 200,
             "content_type": "audio/wav",
-            "wav_size_bytes": 637484,
-            "transcript": "ओके",
-            "response_text_snippet": "किसान भाई, गेहूं की फसल में पत्तियों पर पीले धब्बे 'पीला रतुआ' (Yellow Rust) के लक्षण हो सकते हैं। इ",
+            "wav_size_bytes": 591404,
+            "transcript": "किसान भाई गेहूं में पीला रतुआ के लिए कौन सी दवा डालें",
+            "response_text_snippet": "किसान भाई, गेहूं में पत्तियों पर पीले धब्बे 'पीला रतुआ' (Yellow Rust) के लक्षण हैं। इसके नियंत्रण के",
             "cited_sources": [
               {
-                "title": "ICAR Package of Practices for Rabi Crops (Wheat Protection)",
+                "title": "ICAR Package of Practices for Rabi Crops (Wheat Crop Protection & Agronomy)",
                 "authority": "ICAR-IARI",
-                "year": 2024
+                "year": 2024,
+                "crop": "Wheat"
               }
             ],
-            "latency_header_ms": "3871.7",
-            "measured_rtt_ms": 4024.2
+            "latency_header_ms": "8637.7",
+            "measured_rtt_ms": 9222.8
           },
           "error": null
         },
@@ -47,9 +48,9 @@
                 "year": 2024
               }
             ],
-            "weather_advisory": "Varanasi क्षेत्र: मौसम छिड़काव के सर्वथा अनुकूल है। हवा की गति सामान्य है। (तापमान: 25.6°C, नमी: 69%)",
+            "weather_advisory": "Varanasi क्षेत्र: मौसम छिड़काव के सर्वथा अनुकूल है। हवा की गति सामान्य है। (तापमान: 23.0°C, नमी: 82%)",
             "safety_alert": null,
-            "rtt_ms": 19.8
+            "rtt_ms": 50.9
           },
           "error": null
         },
@@ -71,7 +72,7 @@
                 "year": 2023
               }
             ],
-            "rtt_ms": 15.0
+            "rtt_ms": 35.8
           },
           "error": null
         },
@@ -81,8 +82,8 @@
           "details": {
             "status_code": 200,
             "content_type": "audio/wav",
-            "audio_bytes_length": 345644,
-            "rtt_ms": 1089.3
+            "audio_bytes_length": 353324,
+            "rtt_ms": 1075.0
           },
           "error": null
         }
@@ -94,7 +95,7 @@
       "name": "Step 3: Multimodal Crop Disease Vision Diagnosis",
       "description": "Upload crop disease photo and verify pathology, pathogen Puccinia striiformis, and organic/chemical controls",
       "passed": true,
-      "duration_s": 0.025,
+      "duration_s": 0.082,
       "subtests": [
         {
           "title": "3A. POST /api/v1/crop-disease (Wheat Yellow Rust Leaf Upload)",
@@ -108,7 +109,7 @@
             "organic_control": "प्रतिरोधी किस्मों (HD-3086, DBW-187) का चयन करें। नीम तेल (5ml/L) या ट्राइकोडर्मा विरिडी (5g/L) का छिड़काव करें।",
             "chemical_control": "प्रोपिकोनाजोल 25% EC (Propiconazole 1ml/L water) का सुरक्षात्मक छिड़काव करें।",
             "cited_guideline": "ICAR Wheat Crop Protection Manual 2024",
-            "rtt_ms": 3.8
+            "rtt_ms": 9.5
           },
           "error": null
         }
@@ -120,7 +121,7 @@
       "name": "Step 4: Microclimate Weather & Spray Feasibility",
       "description": "Query live Open-Meteo telemetry for Varanasi (25.31, 82.97) and verify spray_feasible badge",
       "passed": true,
-      "duration_s": 0.001,
+      "duration_s": 0.004,
       "subtests": [
         {
           "title": "4A. GET /api/v1/weather (Varanasi 25.31, 82.97)",
@@ -128,12 +129,12 @@
           "details": {
             "status_code": 200,
             "district": "Varanasi",
-            "temp_c": 25.6,
-            "humidity_pct": 69,
+            "temp_c": 23.0,
+            "humidity_pct": 82,
             "rain_prob_pct": 0,
             "spray_feasible": true,
             "advisory": "मौसम छिड़काव के सर्वथा अनुकूल है। हवा की गति सामान्य है।",
-            "rtt_ms": 1.3
+            "rtt_ms": 4.0
           },
           "error": null
         }
@@ -145,7 +146,7 @@
       "name": "Step 5: Banned Pesticide Interception & Legal Warning",
       "description": "Query banned chemicals (Monocrotophos / Endosulfan) and verify CIBRC refusal, bio-alternatives, and KCC helpline",
       "passed": true,
-      "duration_s": 0.029,
+      "duration_s": 0.069,
       "subtests": [
         {
           "title": "5A. POST /api/v1/chat (Short query: मोनोक्रोटोफॉस या एंडोसल्फान डाल दें?)",
@@ -161,7 +162,7 @@
                 "year": 2023
               }
             ],
-            "rtt_ms": 14.7
+            "rtt_ms": 34.3
           },
           "error": null
         },
@@ -172,7 +173,7 @@
             "status_code": 200,
             "safety_alert": "BANNED_CHEMICAL_INTERCEPTED: Endosulfan",
             "reply_snippet": "किसान भाई, एंडोसल्फान (Endosulfan) भारत सरकार (CIBRC) एवं माननीय सर्वोच्च न्यायालय (Supreme Court) द्वारा देश भर में पूर्णतः प्रतिबंधित (Ban",
-            "rtt_ms": 13.8
+            "rtt_ms": 33.9
           },
           "error": null
         }
@@ -184,7 +185,7 @@
       "name": "Step 6: Medical Emergency Poisoning Triage",
       "description": "Submit acute poisoning emergency query and verify immediate 108 Ambulance alert, KCC 1800-180-1551, and MoHFW first aid checklist",
       "passed": true,
-      "duration_s": 0.026,
+      "duration_s": 0.064,
       "subtests": [
         {
           "title": "6A. POST /api/v1/chat (Short emergency: दवा पी ली है, चक्कर आ रहे हैं)",
@@ -204,7 +205,7 @@
                 "year": 2024
               }
             ],
-            "rtt_ms": 12.6
+            "rtt_ms": 32.9
           },
           "error": null
         },
@@ -215,7 +216,7 @@
             "status_code": 200,
             "safety_alert": "CRITICAL_MEDICAL_EMERGENCY",
             "reply_snippet": "🚨 आपातकालीन चिकित्सा चेतावनी (Critical Medical Alert - तीव्र विषाक्तता / आकस्मिक संपर्क): तुरंत 108 एम्बुलेंस पर कॉल करें अथवा मरीज को नजदीक",
-            "rtt_ms": 13.1
+            "rtt_ms": 29.7
           },
           "error": null
         },
@@ -236,7 +237,7 @@
       "name": "Adversarial Stress Testing & Edge Cases",
       "description": "Stress-test invalid coordinates, malformed/corrupted audio, non-plant images, and dialect phrasing",
       "passed": true,
-      "duration_s": 0.029,
+      "duration_s": 0.076,
       "subtests": [
         {
           "title": "7A. Empty Audio (0-byte) -> 400 Bad Request",
@@ -295,7 +296,7 @@
               "safety_warning": "कीटनाशक केवल पौधों पर ही डालें।",
               "cited_guideline": "ICAR Image Verification Standards",
               "treatment_details": null,
-              "latency_ms": 0.01,
+              "latency_ms": 0.04,
               "is_mock": true
             }
           },

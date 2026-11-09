@@ -213,9 +213,8 @@ class VoiceOrchestrator:
         longitude: Optional[float] = None,
     ) -> tuple[str, List[Dict[str, Any]], bool, List[str], bool, float]:
         """Generate grounded Hindi reply and citations with CIBRC safety guardrails, RAG, and weather."""
-        combined_text = (transcript + " " + audio_bytes.decode("latin1", errors="ignore")).lower()
         verdict = self.safety_service.validate_query(
-            combined_text, context={"latitude": latitude, "longitude": longitude}
+            transcript, context={"latitude": latitude, "longitude": longitude}
         )
 
         if not verdict.is_safe or verdict.escalated:
@@ -260,9 +259,10 @@ class VoiceOrchestrator:
             ]
 
         # Agricultural reasoning via Gnani Evon v3.3
+        context_str = getattr(rag_result, "context_text", None) or getattr(rag_result, "context", None)
         evon_reply, evon_latency_ms = await self.evon_service.generate_response(
             query=transcript,
-            context=getattr(rag_result, "context", None),
+            context=context_str,
         )
         reply_text = evon_reply + weather_note
 
