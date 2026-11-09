@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#15803d" />
+  <path d="M50 20 C65 20, 75 35, 75 55 C75 75, 50 85, 50 85 C50 85, 25 75, 25 55 C25 35, 35 20, 50 20 Z" fill="#22c55e" />
+  <path d="M50 25 C50 50, 40 65, 30 70" stroke="#fef08a" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M50 40 C60 45, 68 55, 70 65" stroke="#fef08a" stroke-width="4" stroke-linecap="round" fill="none" />
+  <circle cx="50" cy="30" r="4" fill="#fef08a" />
+</svg>

@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "benchmark_name": "KisanSaathi-AI Voice Latency Benchmark",
+    "timestamp": "2026-11-09T11:46:53.780179+00:00",
+    "target": "app",
+    "base_url": "http://127.0.0.1:8000",
+    "challenge_budget_ms": 3500.0,
+    "runs_per_cohort": 3
+  },
+  "isolated_components": {
+    "stt": {
+      "mean": 127.34,
+      "p50": 137.9,
+      "p90": 155.95,
+      "p95": 155.95,
+      "max": 155.95,
+      "min": 99.66,
+      "std": 21.92
+    },
+    "llm_rag": {
+      "mean": 18.01,
+      "p50": 17.1,
+      "p90": 22.6,
+      "p95": 22.6,
+      "max": 22.6,
+      "min": 15.89,
+      "std": 2.41
+    },
+    "tts": {
+      "mean": 259.29,
+      "p50": 1.85,
+      "p90": 1289.52,
+      "p95": 1289.52,
+      "max": 1289.52,
+      "min": 1.51,
+      "std": 515.11
+    }
+  },
+  "cohort_breakdown": {
+    "short": {
+      "label": "Short Audio (2 - 3 seconds)",
+      "duration_sec": 2.5,
+      "runs_attempted": 3,
+      "runs_successful": 3,
+      "wall_clock_stats": {
+        "mean": 292.42,
+        "p50": 281.2,
+        "p90": 322.49,
+        "p95": 322.49,
+        "max": 322.49,
+        "min": 273.56,
+        "std": 21.49
+      },
+      "server_reported_stats": {
+        "mean": 276.47,
+        "p50": 266.4,
+        "p90": 305.9,
+        "p95": 305.9,
+        "max": 305.9,
+        "min": 257.1,
+        "std": 21.16
+      }
+    },
+    "medium": {
+      "label": "Medium Audio (5 - 8 seconds)",
+      "duration_sec": 6.0,
+      "runs_attempted": 3,
+      "runs_successful": 3,
+      "wall_clock_stats": {
+        "mean": 469.51,
+        "p50": 468.08,
+        "p90": 488.91,
+        "p95": 488.91,
+        "max": 488.91,
+        "min": 451.55,
+        "std": 15.29
+      },
+      "server_reported_stats": {
+        "mean": 455.2,
+        "p50": 455.5,
+        "p90": 473.5,
+        "p95": 473.5,
+        "max": 473.5,
+        "min": 436.6,
+        "std": 15.07
+      }
+    },
+    "long": {
+      "label": "Long Audio (12 - 15 seconds)",
+      "duration_sec": 13.5,
+      "runs_attempted": 3,
+      "runs_successful": 3,
+      "wall_clock_stats": {
+        "mean": 896.48,
+        "p50": 904.91,
+        "p90": 909.92,
+        "p95": 909.92,
+        "max": 909.92,
+        "min": 874.61,
+        "std": 15.6
+      },
+      "server_reported_stats": {
+        "mean": 878.3,
+        "p50": 882.1,
+        "p90": 892.0,
+        "p95": 892.0,
+        "max": 892.0,
+        "min": 860.8,
+        "std": 13.02
+      }
+    }
+  },
+  "overall_e2e": {
+    "total_samples": 9,
+    "stats": {
+      "mean": 552.8,
+      "p50": 468.08,
+      "p90": 909.92,
+      "p95": 909.92,
+      "max": 909.92,
+      "min": 273.56,
+      "std": 254.16
+    },
+    "budget_compliant": true,
+    "verdict": "PASSED"
+  }
+}

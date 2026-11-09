@@ -1,0 +1,47 @@
+{
+  "publication_id": "icar_pulses_2024",
+  "title": "ICAR Integrated Pest Management in Pulses (Chickpea & Pigeonpea)",
+  "short_title": "ICAR Pulses Crop Protection Guidelines",
+  "authority": "ICAR",
+  "division": "ICAR-IIPR Kanpur",
+  "year": 2024,
+  "edition": "2024 Pulse Health Bulletin",
+  "crop": "Pulses",
+  "crop_hi": "दलहन / चना / अरहर",
+  "source_url": "https://icar.org.in/publications/pulses-ipm-guidelines-2024",
+  "sections": [
+    {
+      "section_id": "chickpea_pod_borer",
+      "heading": "चने में फली छेदक (Gram Pod Borer / Helicoverpa armigera) का समेकित प्रबंधन",
+      "category": "pest_management",
+      "language": "hi-en",
+      "keywords": [
+        "चना",
+        "दलहन",
+        "फली छेदक",
+        "pod borer",
+        "helicoverpa armigera",
+        "इमामेक्टिन बेंजोएट",
+        "emamectin benzoate",
+        "फेरोमोन"
+      ],
+      "content": "चने की फसल में फली छेदक सुंडी पत्तियों, कलियों और फलियों में छेद करके दाने खा जाती है। समेकित कीट प्रबंधन (IPM): खेत में टी-आकार की पक्षी खूंटियां (Bird perches) 40-50 प्रति हेक्टेयर लगाएं। फेरोमोन ट्रैप 5 से 6 प्रति हेक्टेयर लगाएं। जैविक नियंत्रण: HaNPV 250 LE प्रति हेक्टेयर या नीम बीज अर्क (NSKE 5%) का छिड़काव करें। रासायनिक नियंत्रण: जब 1-2 सुंडी प्रति मीटर कतार दिखाई दे, तो इमामेक्टिन बेंजोएट 5% SG (Emamectin benzoate) की 0.4 ग्राम मात्रा प्रति लीटर पानी (80 ग्राम दवा प्रति 200 लीटर पानी प्रति एकड़) अथवा क्लोरांट्रानिलिप्रोल 18.5% SC की 0.3 मिली प्रति लीटर पानी की दर से छिड़काव करें।"
+    },
+    {
+      "section_id": "chickpea_wilt",
+      "heading": "चने में उकठा रोग (Fusarium Wilt / Fusarium oxysporum f. sp. ciceris)",
+      "category": "disease_management",
+      "language": "hi-en",
+      "keywords": [
+        "चना",
+        "उकठा",
+        "सूखा",
+        "wilt",
+        "fusarium oxysporum",
+        "ट्राइकोडर्मा",
+        "trichoderma viride"
+      ],
+      "content": "चने का उकठा रोग मिट्टी जनित फफूंद द्वारा होता है जिससे पौधा अचानक मुरझाकर सूख जाता है और तने को चीरने पर अंदर की वाहिकाएं भूरी-काली दिखाई देती हैं। रोकथाम के उपाय: गर्मी में गहरी जुताई करें। रोगरोधी किस्में (जैसे जेजी-11, जेजी-16, पूसा 372) लगाएं। बीज उपचार जैविक फफूंदनाशी ट्राइकोडर्मा विरिडी (Trichoderma viride) 5 से 10 ग्राम प्रति किग्रा बीज या कार्बेन्डाजिम + थीरम (1:1) 2 ग्राम प्रति किग्रा बीज की दर से करें।"
+    }
+  ]
+}

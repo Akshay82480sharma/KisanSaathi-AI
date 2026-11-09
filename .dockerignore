@@ -1,0 +1,44 @@
+# ==============================================================================
+# Docker Ignore Configuration — Root
+# ==============================================================================
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Dependency and virtual environment directories
+node_modules
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+
+# Testing and coverage artifacts
+.pytest_cache
+.coverage
+htmlcov
+.ruff_cache
+.mypy_cache
+
+# Build outputs
+dist
+build
+*.egg-info
+
+# Agent metadata and audit workspaces
+.agents
+.gemini
+
+# Ephemeral runtime data and local SQLite databases
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/audio_uploads/*
+
+# Secrets and local environment files
+.env
+*.env.local

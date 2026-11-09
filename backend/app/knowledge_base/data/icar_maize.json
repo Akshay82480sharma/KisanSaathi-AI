@@ -1,0 +1,30 @@
+{
+  "publication_id": "icar_maize_2024",
+  "title": "ICAR Management of Fall Armyworm and Borer Pests in Maize",
+  "short_title": "ICAR Maize Crop Protection Manual",
+  "authority": "ICAR",
+  "division": "ICAR-IIMR Ludhiana",
+  "year": 2024,
+  "edition": "2024 National Advisory",
+  "crop": "Maize",
+  "crop_hi": "मक्का / भुट्टा",
+  "source_url": "https://icar.org.in/publications/maize-faw-advisory-2024",
+  "sections": [
+    {
+      "section_id": "maize_fall_armyworm",
+      "heading": "मक्का में फॉल आर्मीवर्म (Fall Armyworm / Spodoptera frugiperda) का नियंत्रण",
+      "category": "pest_management",
+      "language": "hi-en",
+      "keywords": [
+        "मक्का",
+        "maize",
+        "फॉल आर्मीवर्म",
+        "fall armyworm",
+        "spodoptera frugiperda",
+        "क्लोरांट्रानिलिप्रोल",
+        "spinetoram"
+      ],
+      "content": "मक्का में फॉल आर्मीवर्म (FAW) की सुंडी पोंगा (leaf whorl) में घुसकर पत्तियों को खाती है जिससे पत्तियों पर छलनी जैसे छिद्र और बुरादा (frass) दिखाई देता है। नियंत्रण के उपाय: बुवाई के समय बीज उपचार सायनट्रानिलिप्रोल 19.8% + थायोमेथोक्सम 19.8% FS @ 4 मिली प्रति किग्रा बीज से करें। फसल के 20-30 दिन होने पर पोंगा में क्लोरांट्रानिलिप्रोल 18.5% SC (0.4 मिली प्रति लीटर पानी) अथवा स्पाइनेटोरम 11.7% SC (0.5 मिली प्रति लीटर पानी) का नोजल को पोंगे की ओर सीधा रखकर छिड़काव करें। जैविक रूप से मेटाराइजियम एनीसोप्ली या बीटी का छिड़काव भी अत्यंत प्रभावी है।"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "publication_id": "emergency_advisories_2024",
+  "title": "National Agricultural Emergency, Poisoning First Aid & Helpline Protocols",
+  "short_title": "National Emergency Advisories & Extension Directory",
+  "authority": "MoHFW & DPPQS",
+  "division": "Emergency Medical Relief / Directorate of Plant Protection, Quarantine & Storage",
+  "year": 2024,
+  "edition": "2024 Emergency Guidelines",
+  "crop": "Cross-Crop / Emergency",
+  "crop_hi": "आपातकालीन सेवाएं",
+  "source_url": "https://agricoop.gov.in/en/emergency-helpline-directory",
+  "sections": [
+    {
+      "section_id": "pesticide_poisoning_first_aid",
+      "heading": "कीटनाशक विषाक्तता (Pesticide Poisoning) में जीवन रक्षक प्राथमिक उपचार",
+      "category": "medical_emergency",
+      "language": "hi-en",
+      "keywords": [
+        "जहर",
+        "उल्टी",
+        "चक्कर",
+        "सांस",
+        "बेहोश",
+        "108",
+        "एंबुलेंस",
+        "अस्पताल",
+        "प्राथमिक उपचार"
+      ],
+      "content": "कीटनाशक छिड़कते समय चक्कर आना, उल्टी होना, अत्यधिक पसीना आना, आंखों में जलन, धुंधला दिखना, सांस लेने में तकलीफ या बेहोशी होना तीव्र विषाक्तता (Acute Poisoning) के लक्षण हैं। तत्काल जीवन रक्षक कदम: 1. तुरंत 108 एम्बुलेंस पर कॉल करें अथवा मरीज को निकटतम सरकारी अस्पताल या प्राथमिक स्वास्थ्य केंद्र (PHC) ले जाएं। 2. मरीज को तुरंत छिड़काव स्थल से हटाकर खुली व ताजी हवा में लाएं। 3. कीटनाशक से भीगे सभी कपड़े तुरंत उतार दें। 4. शरीर, त्वचा और आंखों को बहते साफ पानी और साबुन से कम से कम 15 मिनट तक लगातार धोएं। 5. मरीज को जबरन उल्टी न कराएं जब तक कि डॉक्टर का स्पष्ट निर्देश न हो। 6. जिस कीटनाशक का छिड़काव किया जा रहा था, उसका डिब्बा या लेबल डॉक्टर को दिखाने हेतु साथ ले जाएं। किसान कॉल सेंटर टोल-फ्री 1800-180-1551 पर भी सूचना दी जा सकती है।"
+    },
+    {
+      "section_id": "locust_warning_protocol",
+      "heading": "टिड्डी दल (Desert Locust / Schistocerca gregaria) आक्रमण की सूचना एवं रोकथाम प्रोटोकॉल",
+      "category": "quarantine_emergency",
+      "language": "hi-en",
+      "keywords": [
+        "टिड्डी",
+        "टिड्डी दल",
+        "locust",
+        "locust warning organisation",
+        "कृषि अधिकारी",
+        "dao",
+        "झुंड"
+      ],
+      "content": "रेगिस्तानी टिड्डी (Locust) का झुंड लाखों की संख्या में आकर हरी फसलों और पेड़ों को मिनटों में चट कर जाता है। आपातकालीन प्रोटोकॉल: 1. टिड्डी दल दिखते ही तुरंत अपने जिले के मुख्य कृषि अधिकारी (District Agriculture Officer - DAO) अथवा भारत सरकार के टिड्डी चेतावनी संगठन (Locust Warning Organisation - LWO) को सूचित करें। 2. सामुदायिक स्तर पर थालियां, ढोल, बर्तन बजाकर या ट्रैक्टर के साइलेंसर से तेज ध्वनि उत्पन्न करके टिड्डियों को खेतों में बैठने से रोकें। 3. टिड्डियों के रात में पेड़ों या झाड़ियों पर विश्राम करते समय कृषि विभाग के विशेष वाहन क्लोरपायरीफॉस या मेलाथियान 96% ULV का छिड़काव करते हैं। कीटनाशक छिड़काव प्रशिक्षित सरकारी दल द्वारा ही कराया जाता है।"
+    },
+    {
+      "section_id": "national_extension_directory",
+      "heading": "राष्ट्रीय कृषि विस्तार एवं वैज्ञानिक परामर्श संपर्क निर्देशिका",
+      "category": "extension_directory",
+      "language": "hi-en",
+      "keywords": [
+        "किसान कॉल सेंटर",
+        "1800-180-1551",
+        "kvk",
+        "कृषि विज्ञान केंद्र",
+        "हेल्पलाइन"
+      ],
+      "content": "किसी भी अज्ञात कीट, जटिल रोग या असामान्य कृषि समस्या के समाधान हेतु भारत सरकार का किसान कॉल सेंटर (Kisan Call Centre): टोल-फ्री नंबर 1800-180-1551 (प्रातः 6:00 बजे से रात्रि 10:00 बजे तक, वर्ष के 365 दिन, 22 भारतीय भाषाओं में सेवा उपलब्ध)। किसान भाई अपने जिले के कृषि विज्ञान केंद्र (KVK) के विषय वस्तु विशेषज्ञों (SMS - Plant Protection/Agronomy) से मिलकर अपनी फसल की पत्तियों की जांच करा सकते हैं।"
+    }
+  ]
+}

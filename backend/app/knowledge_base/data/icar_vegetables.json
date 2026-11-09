@@ -1,0 +1,63 @@
+{
+  "publication_id": "icar_vegetables_2024",
+  "title": "ICAR Package of Practices for Vegetable Crops (Tomato, Potato, Chilli, Onion)",
+  "short_title": "ICAR Vegetable Disease Management Manual",
+  "authority": "ICAR",
+  "division": "ICAR-IIVR Varanasi",
+  "year": 2024,
+  "edition": "2024-25 Horticultural Manual",
+  "crop": "Vegetables",
+  "crop_hi": "सब्जियां / टमाटर / आलू / मिर्च / प्याज",
+  "source_url": "https://icar.org.in/publications/vegetable-protection-2024",
+  "sections": [
+    {
+      "section_id": "tomato_blight_borer",
+      "heading": "टमाटर में अगेती झुलसा (Early Blight / Alternaria solani) एवं फल छेदक कीट",
+      "category": "disease_and_pest",
+      "language": "hi-en",
+      "keywords": [
+        "टमाटर",
+        "tomato",
+        "अगेती झुलसा",
+        "early blight",
+        "alternaria solani",
+        "mancozeb",
+        "फल छेदक",
+        "नीम तेल"
+      ],
+      "content": "टमाटर में अगेती झुलसा रोग में पत्तियों पर संकेंद्रीय छल्लेदार (target board) धब्बे बनते हैं। फफूंद नियंत्रण: मैंकोजेब 75% WP (Mancozeb 2.5 ग्राम प्रति लीटर पानी) अथवा एजोक्सीस्ट्रोबिन 23% SC (1 मिली प्रति लीटर पानी) का 10-12 दिन के अंतराल पर छिड़काव करें। जैविक रूप से नीम का तेल 5 मिली प्रति लीटर पानी या ट्राइकोडर्मा हरजिएनम 5 ग्राम प्रति लीटर पानी लाभकारी है। टमाटर फल छेदक (Helicoverpa) के लिए इमामेक्टिन बेंजोएट 5% SG (0.4 ग्राम प्रति लीटर पानी) का प्रयोग करें। सब्जियों पर कभी भी अत्यधिक विषाक्त या गैर-पंजीकृत रसायनों का छिड़काव न करें।"
+    },
+    {
+      "section_id": "potato_late_blight",
+      "heading": "आलू में पछेती झुलसा (Late Blight / Phytophthora infestans) की रोकथाम",
+      "category": "disease_management",
+      "language": "hi-en",
+      "keywords": [
+        "आलू",
+        "potato",
+        "पछेती झुलसा",
+        "late blight",
+        "phytophthora infestans",
+        "cymoxanil"
+      ],
+      "content": "आलू का पछेती झुलसा रोग नम और ठंडे मौसम में तेजी से फैलता है। पत्तियों के किनारों पर जलसिक्त भूरे-काले धब्बे बनते हैं और निचली सतह पर सफेद फफूंद दिखती है। रोकथाम: मौसम में बदली व नमी आते ही सुरक्षात्मक छिड़काव मैंकोजेब 75% WP @ 2.5 ग्राम प्रति लीटर पानी करें। यदि रोग के लक्षण दिखाई दे चुके हों, तो साइमोक्सानिल 8% + मैंकोजेब 64% WP (2 ग्राम प्रति लीटर पानी) अथवा फेनोमिडोन 10% + मैंकोजेब 50% WG (2.5 ग्राम प्रति लीटर पानी) का छिड़काव करें।"
+    },
+    {
+      "section_id": "chilli_thrips_dieback",
+      "heading": "मिर्च में थ्रिप्स (Chilli Thrips / Scirtothrips dorsalis) एवं डाई-बैक रोग",
+      "category": "pest_and_disease",
+      "language": "hi-en",
+      "keywords": [
+        "मिर्च",
+        "chilli",
+        "थ्रिप्स",
+        "thrips",
+        "मुर्रैया",
+        "डाई-बैक",
+        "fipronil",
+        "difenoconazole"
+      ],
+      "content": "मिर्च में थ्रिप्स कीट पत्तियों के निचले भाग से रस चूसता है जिससे पत्तियां ऊपर की ओर नाव जैसी मुड़ जाती हैं (मुर्रैया रोग)। नियंत्रण: फिप्रोनिल 5% SC (1.5 मिली प्रति लीटर पानी) या स्पिनोसैड 45% SC (0.3 मिली प्रति लीटर पानी) का छिड़काव करें। डाई-बैक (ऊपर से सूखना) व फल सड़न के लिए डाईफेनोकोनाजोल 25% EC (0.5 मिली प्रति लीटर पानी) या कॉपर ऑक्सीक्लोराइड (2.5 ग्राम प्रति लीटर पानी) का छिड़काव करें।"
+    }
+  ]
+}

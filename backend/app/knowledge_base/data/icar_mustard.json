@@ -1,0 +1,50 @@
+{
+  "publication_id": "icar_mustard_2023",
+  "title": "ICAR Package of Practices for Rapeseed-Mustard Crop Protection",
+  "short_title": "ICAR Mustard Pest Management Guidelines",
+  "authority": "ICAR",
+  "division": "ICAR-DRMR Bharatpur",
+  "year": 2023,
+  "edition": "2023-24 Rabi Edition",
+  "crop": "Mustard",
+  "crop_hi": "सरसों / राई",
+  "source_url": "https://icar.org.in/publications/mustard-crop-protection-2023",
+  "sections": [
+    {
+      "section_id": "mustard_aphid_management",
+      "heading": "सरसों में माहू / चेपा कीट (Mustard Aphid / Lipaphis erysimi) का समेकित प्रबंधन",
+      "category": "pest_management",
+      "language": "hi-en",
+      "keywords": [
+        "सरसों",
+        "mustard",
+        "माहू",
+        "चेपा",
+        "aphid",
+        "lipaphis erysimi",
+        "डाईमेथोएट",
+        "dimethoate",
+        "इमिडाक्लोप्रिड",
+        "imidacloprid",
+        "नीम तेल"
+      ],
+      "content": "सरसों की फसल में माहू (चेपा / Aphid) कोमल टहनियों, पत्तियों और फलियों से रस चूसकर भारी नुकसान पहुंचाता है। आर्थिक क्षति स्तर (ETL): मुख्य तने के 10 सेमी शीर्ष भाग पर 20-25 माहू पाए जाने पर तुरंत उपचार करें। रासायनिक नियंत्रण: डाईमेथोएट 30% EC (Dimethoate 30% EC) की 1 मिली मात्रा प्रति लीटर पानी (200 से 250 मिली दवा प्रति 200 लीटर पानी प्रति एकड़) या इमिडाक्लोप्रिड 17.8% SL की 0.3 मिली प्रति लीटर पानी (60 मिली प्रति एकड़) की दर से घोल बनाकर छिड़काव करें। जैविक नियंत्रण: नीम का तेल (Azadirachtin 0.15% EC) 5 मिली प्रति लीटर पानी की दर से छिड़कें। अत्यंत महत्वपूर्ण सावधानी: मधुमक्खियों और परागणकों की सुरक्षा के लिए कीटनाशक का छिड़काव दोपहर बाद 3:00 बजे के बाद ही करें जब मधुमक्खियों का भ्रमण कम हो जाता है।"
+    },
+    {
+      "section_id": "mustard_white_rust",
+      "heading": "सरसों में सफेद रतुआ (White Rust / Albugo candida) की रोकथाम",
+      "category": "disease_management",
+      "language": "hi-en",
+      "keywords": [
+        "सरसों",
+        "सफेद रतुआ",
+        "white rust",
+        "albugo candida",
+        "स्टैगहेड",
+        "मेटालेक्सिल",
+        "mancozeb"
+      ],
+      "content": "सफेद रतुआ रोग में पत्तियों की निचली सतह पर उभरे हुए सफेद रंग के फफोले दिखाई देते हैं तथा पुष्पक्रम विकृत होकर हिरन के सींग जैसा (Staghead) हो जाता है। रोकथाम: बीज उपचार मेटालेक्सिल 35% WS @ 6 ग्राम प्रति किग्रा बीज से करें। खड़ी फसल में रोग दिखते ही मेटालेक्सिल 8% + मैंकोजेब 64% WP (2 ग्राम प्रति लीटर पानी) अथवा मैंकोजेब 75% WP (2.5 ग्राम प्रति लीटर पानी) का 15 दिन के अंतराल पर 1-2 छिड़काव करें।"
+    }
+  ]
+}

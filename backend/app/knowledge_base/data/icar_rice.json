@@ -1,0 +1,77 @@
+{
+  "publication_id": "icar_rice_2024",
+  "title": "ICAR Integrated Pest and Disease Management in Rice (Paddy)",
+  "short_title": "ICAR Rice Crop Protection Guidelines",
+  "authority": "ICAR",
+  "division": "ICAR-NRRI Cuttack",
+  "year": 2024,
+  "edition": "2024-25 Kharif Edition",
+  "crop": "Rice",
+  "crop_hi": "धान / चावल",
+  "source_url": "https://icar.org.in/publications/rice-crop-protection-2024",
+  "sections": [
+    {
+      "section_id": "rice_bph_control",
+      "heading": "धान में भूरा फुदका (Brown Plant Hopper / Nilaparvata lugens) का प्रबंधन",
+      "category": "pest_management",
+      "language": "hi-en",
+      "keywords": [
+        "धान",
+        "rice",
+        "भूरा फुदका",
+        "bph",
+        "brown plant hopper",
+        "nilaparvata lugens",
+        "पाइमेट्रोज़िन",
+        "pymetrozine"
+      ],
+      "content": "धान की फसल में भूरा फुदका (BPH) पौधों के आधार से रस चूसता है, जिससे फसल जलने जैसी दिखाई देती है (हॉपर बर्न)। आर्थिक क्षति स्तर (ETL): 5-10 फुदके प्रति पौधा होने पर नियंत्रण शुरू करें। रासायनिक नियंत्रण: पाइमेट्रोज़िन 50% WG (Pymetrozine) की 120 ग्राम मात्रा अथवा ट्राईफ्लूमेज़ोपाइरिम 10% SC की 94 मिली मात्रा प्रति एकड़ 200 लीटर पानी में मिलाकर पौधों के तने के आधार की ओर छिड़काव करें। खेत में यूरिया की अधिक मात्रा न डालें तथा पानी का स्तर कम करके खेत को हवा लगने दें।"
+    },
+    {
+      "section_id": "rice_stem_borer",
+      "heading": "धान में तना छेदक (Yellow Stem Borer / Scirpophaga incertulas) का नियंत्रण",
+      "category": "pest_management",
+      "language": "hi-en",
+      "keywords": [
+        "धान",
+        "तने का छेदक",
+        "stem borer",
+        "डेड हार्ट",
+        "सफेद बाली",
+        "क्लोरांट्रानिलिप्रोल",
+        "cartap"
+      ],
+      "content": "धान का पीला तना छेदक वानस्पतिक अवस्था में 'डेड हार्ट' और बाली निकलने पर 'सफेद बाली' (White earhead) बनाता है। नियंत्रण उपाय: फेरोमोन ट्रैप 5 प्रति एकड़ लगाएं। रासायनिक उपाय: क्लोरांट्रानिलिप्रोल 0.4% G की 4 किग्रा मात्रा या कार्टाप हाइड्रोक्लोराइड 4% G की 7.5 किग्रा मात्रा प्रति एकड़ की दर से खेत में 2-3 सेमी खड़े पानी में डालें। पर्णीय छिड़काव हेतु क्लोरांट्रानिलिप्रोल 18.5% SC 60 मिली प्रति 200 लीटर पानी प्रति एकड़ छिड़कें।"
+    },
+    {
+      "section_id": "rice_bacterial_leaf_blight",
+      "heading": "धान में जीवाणु पत्ती झुलसा (Bacterial Leaf Blight / Xanthomonas oryzae)",
+      "category": "disease_management",
+      "language": "hi-en",
+      "keywords": [
+        "धान",
+        "जीवाणु झुलसा",
+        "blb",
+        "xanthomonas oryzae",
+        "कॉपर ऑक्सीक्लोराइड",
+        "streptocycline"
+      ],
+      "content": "जीवाणु झुलसा रोग में पत्तियों के किनारों से लहरदार पीली-सफेद धारियां बनती हैं जो सूखने लगती हैं। नियंत्रण के उपाय: लक्षण दिखते ही कॉपर ऑक्सीक्लोराइड 50% WP (2.5 ग्राम प्रति लीटर पानी) के साथ स्ट्रेप्टोसाइक्लिन (Streptocycline 1 ग्राम प्रति 10 लीटर पानी) मिलाकर छिड़काव करें। खेत से अतिरिक्त पानी का निकास करें और नाइट्रोजन उर्वरकों का अत्यधिक प्रयोग न करें।"
+    },
+    {
+      "section_id": "rice_blast",
+      "heading": "धान में झोंका रोग (Blast / Pyricularia oryzae) की रोकथाम",
+      "category": "disease_management",
+      "language": "hi-en",
+      "keywords": [
+        "धान",
+        "ब्लास्ट",
+        "झोंका रोग",
+        "pyricularia oryzae",
+        "ट्राईसाइक्लाजोल",
+        "tricyclazole"
+      ],
+      "content": "धान के झोंका रोग में पत्तियों पर नाव के आकार के धब्बे बनते हैं जिनके किनारे भूरे और केंद्र राख जैसे होते हैं। रोकथाम के उपाय: ट्राईसाइक्लाजोल 75% WP (Tricyclazole) की 0.6 ग्राम प्रति लीटर पानी (120 ग्राम प्रति 200 लीटर पानी प्रति एकड़) अथवा आइसोप्रोपाइथियोलेन 40% EC की 1.5 मिली प्रति लीटर पानी की दर से छिड़काव करें।"
+    }
+  ]
+}

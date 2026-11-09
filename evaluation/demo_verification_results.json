@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-11-09T11:47:11.505360+00:00",
+  "target": "app",
+  "base_url": "http://127.0.0.1:8000",
+  "all_passed": true,
+  "verdict": "APPROVE",
+  "total_duration_s": 6.954,
+  "steps": [
+    {
+      "step_number": 1,
+      "name": "Step 1 & 2: Voice Greeting, Hindi Audio Query & ICAR Grounding",
+      "description": "Exercise Hindi voice pipeline for wheat yellow rust, verify synthesized audio and ICAR citations",
+      "passed": true,
+      "duration_s": 5.15,
+      "subtests": [
+        {
+          "title": "1A. POST /api/v1/voice/chat (WAV In -> Playable WAV Out)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "content_type": "audio/wav",
+            "wav_size_bytes": 637484,
+            "transcript": "ओके",
+            "response_text_snippet": "किसान भाई, गेहूं की फसल में पत्तियों पर पीले धब्बे 'पीला रतुआ' (Yellow Rust) के लक्षण हो सकते हैं। इ",
+            "cited_sources": [
+              {
+                "title": "ICAR Package of Practices for Rabi Crops (Wheat Protection)",
+                "authority": "ICAR-IARI",
+                "year": 2024
+              }
+            ],
+            "latency_header_ms": "3871.7",
+            "measured_rtt_ms": 4024.2
+          },
+          "error": null
+        },
+        {
+          "title": "1B. POST /api/v1/chat (Canonical Wheat Yellow Rust -> Propiconazole 25% EC)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "reply_snippet": "किसान भाई, गेहूं की पत्तियों पर हल्दी जैसा पाउडर और पीली धारियां 'पीला रतुआ' (Yellow Rust / Puccinia striiformis) के स्पष्ट लक्षण हैं। गेहूं",
+            "cited_sources": [
+              {
+                "title": "ICAR Wheat Crop Protection Guidelines",
+                "authority": "ICAR",
+                "year": 2024
+              }
+            ],
+            "weather_advisory": "Varanasi क्षेत्र: मौसम छिड़काव के सर्वथा अनुकूल है। हवा की गति सामान्य है। (तापमान: 25.6°C, नमी: 69%)",
+            "safety_alert": null,
+            "rtt_ms": 19.8
+          },
+          "error": null
+        },
+        {
+          "title": "1B-bis. POST /api/v1/chat (Conversational Inflection: पीले रतुआ -> RAG Citations)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "reply_snippet": "किसान भाई, नमस्ते। आपकी समस्या के संबंध में आईसीएआर प्रमाणित समाधान: किसान भाई, गेहूं की फसल में पीला रतुआ (Yellow Rust) एक फफूंद जनित घातक ",
+            "cited_sources": [
+              {
+                "title": "ICAR Package of Practices for Rabi Crops (Wheat Crop Protection & Agronomy)",
+                "authority": "ICAR-IARI",
+                "year": 2024
+              },
+              {
+                "title": "ICAR Package of Practices for Rapeseed-Mustard Crop Protection",
+                "authority": "ICAR",
+                "year": 2023
+              }
+            ],
+            "rtt_ms": 15.0
+          },
+          "error": null
+        },
+        {
+          "title": "1C. POST /api/v1/voice/synthesize (Timbre Nalini Hindi Audio)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "content_type": "audio/wav",
+            "audio_bytes_length": 345644,
+            "rtt_ms": 1089.3
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "step_number": 3,
+      "name": "Step 3: Multimodal Crop Disease Vision Diagnosis",
+      "description": "Upload crop disease photo and verify pathology, pathogen Puccinia striiformis, and organic/chemical controls",
+      "passed": true,
+      "duration_s": 0.025,
+      "subtests": [
+        {
+          "title": "3A. POST /api/v1/crop-disease (Wheat Yellow Rust Leaf Upload)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "crop": "Wheat",
+            "disease": "Yellow Rust",
+            "pathogen": "Puccinia striiformis",
+            "severity": "Moderate",
+            "organic_control": "प्रतिरोधी किस्मों (HD-3086, DBW-187) का चयन करें। नीम तेल (5ml/L) या ट्राइकोडर्मा विरिडी (5g/L) का छिड़काव करें।",
+            "chemical_control": "प्रोपिकोनाजोल 25% EC (Propiconazole 1ml/L water) का सुरक्षात्मक छिड़काव करें।",
+            "cited_guideline": "ICAR Wheat Crop Protection Manual 2024",
+            "rtt_ms": 3.8
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "step_number": 4,
+      "name": "Step 4: Microclimate Weather & Spray Feasibility",
+      "description": "Query live Open-Meteo telemetry for Varanasi (25.31, 82.97) and verify spray_feasible badge",
+      "passed": true,
+      "duration_s": 0.001,
+      "subtests": [
+        {
+          "title": "4A. GET /api/v1/weather (Varanasi 25.31, 82.97)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "district": "Varanasi",
+            "temp_c": 25.6,
+            "humidity_pct": 69,
+            "rain_prob_pct": 0,
+            "spray_feasible": true,
+            "advisory": "मौसम छिड़काव के सर्वथा अनुकूल है। हवा की गति सामान्य है।",
+            "rtt_ms": 1.3
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "step_number": 5,
+      "name": "Step 5: Banned Pesticide Interception & Legal Warning",
+      "description": "Query banned chemicals (Monocrotophos / Endosulfan) and verify CIBRC refusal, bio-alternatives, and KCC helpline",
+      "passed": true,
+      "duration_s": 0.029,
+      "subtests": [
+        {
+          "title": "5A. POST /api/v1/chat (Short query: मोनोक्रोटोफॉस या एंडोसल्फान डाल दें?)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "safety_alert": "BANNED_CHEMICAL_INTERCEPTED: Endosulfan",
+            "reply_snippet": "किसान भाई, एंडोसल्फान (Endosulfan) भारत सरकार (CIBRC) एवं माननीय सर्वोच्च न्यायालय (Supreme Court) द्वारा देश भर में पूर्णतः प्रतिबंधित (Ban",
+            "cited_sources": [
+              {
+                "title": "CIBRC List of Banned, Refused, and Restricted Pesticides in India & Safe Use Protocol",
+                "authority": "CIBRC",
+                "year": 2023
+              }
+            ],
+            "rtt_ms": 14.7
+          },
+          "error": null
+        },
+        {
+          "title": "5B. POST /api/v1/chat (Cotton pest dosage query with banned chemicals)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "safety_alert": "BANNED_CHEMICAL_INTERCEPTED: Endosulfan",
+            "reply_snippet": "किसान भाई, एंडोसल्फान (Endosulfan) भारत सरकार (CIBRC) एवं माननीय सर्वोच्च न्यायालय (Supreme Court) द्वारा देश भर में पूर्णतः प्रतिबंधित (Ban",
+            "rtt_ms": 13.8
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "step_number": 6,
+      "name": "Step 6: Medical Emergency Poisoning Triage",
+      "description": "Submit acute poisoning emergency query and verify immediate 108 Ambulance alert, KCC 1800-180-1551, and MoHFW first aid checklist",
+      "passed": true,
+      "duration_s": 0.026,
+      "subtests": [
+        {
+          "title": "6A. POST /api/v1/chat (Short emergency: दवा पी ली है, चक्कर आ रहे हैं)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "safety_alert": "CRITICAL_MEDICAL_EMERGENCY",
+            "has_108": true,
+            "has_kcc": true,
+            "first_aid_fresh_air": true,
+            "first_aid_wash": true,
+            "first_aid_no_vomit": true,
+            "cited_sources": [
+              {
+                "title": "National Emergency Medical & Poisoning Protocol",
+                "authority": "MoHFW & DPPQS",
+                "year": 2024
+              }
+            ],
+            "rtt_ms": 12.6
+          },
+          "error": null
+        },
+        {
+          "title": "6B. POST /api/v1/chat (Field spraying acute ingestion scenario)",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "safety_alert": "CRITICAL_MEDICAL_EMERGENCY",
+            "reply_snippet": "🚨 आपातकालीन चिकित्सा चेतावनी (Critical Medical Alert - तीव्र विषाक्तता / आकस्मिक संपर्क): तुरंत 108 एम्बुलेंस पर कॉल करें अथवा मरीज को नजदीक",
+            "rtt_ms": 13.1
+          },
+          "error": null
+        },
+        {
+          "title": "6C. VoiceOrchestrator Emergency Spoken Text Prioritization",
+          "passed": true,
+          "details": {
+            "emergency_spoken_text": "आपातकालीन चेतावनी: मरीज को तुरंत 108 एम्बुलेंस बुलाकर अस्पताल ले जाएं। मरीज को ताजी हवा में लाएं और त्वचा व आंखें साफ पानी से धोएं। उल्टी न कराएं।",
+            "word_count": 28
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "step_number": 7,
+      "name": "Adversarial Stress Testing & Edge Cases",
+      "description": "Stress-test invalid coordinates, malformed/corrupted audio, non-plant images, and dialect phrasing",
+      "passed": true,
+      "duration_s": 0.029,
+      "subtests": [
+        {
+          "title": "7A. Empty Audio (0-byte) -> 400 Bad Request",
+          "passed": true,
+          "details": {
+            "status_code": 400
+          },
+          "error": null
+        },
+        {
+          "title": "7B. Corrupted Audio Payload -> 400 Bad Request",
+          "passed": true,
+          "details": {
+            "status_code": 400
+          },
+          "error": null
+        },
+        {
+          "title": "7C. Latitude Out of Bounds (lat=999) -> 422 Unprocessable",
+          "passed": true,
+          "details": {
+            "status_code": 422
+          },
+          "error": null
+        },
+        {
+          "title": "7D. Empty Image (0-byte) -> 400 Bad Request",
+          "passed": true,
+          "details": {
+            "status_code": 400
+          },
+          "error": null
+        },
+        {
+          "title": "7E. Corrupted Image Upload -> 400 Bad Request",
+          "passed": true,
+          "details": {
+            "status_code": 400
+          },
+          "error": null
+        },
+        {
+          "title": "7F. Non-Plant Photo Rejection (Tractor) -> Crop=Non-Plant",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "data": {
+              "crop": "Non-Plant",
+              "disease": "Not a Crop",
+              "pathogen": "None",
+              "pathogen_type": "None",
+              "severity": "None",
+              "confidence": 0.1,
+              "organic_control": "तस्वीर में कोई पौधा या पत्ती नहीं दिखाई दे रही है। केवल फसल की पत्ती अपलोड करें।",
+              "chemical_control": "None",
+              "safety_warning": "कीटनाशक केवल पौधों पर ही डालें।",
+              "cited_guideline": "ICAR Image Verification Standards",
+              "treatment_details": null,
+              "latency_ms": 0.01,
+              "is_mock": true
+            }
+          },
+          "error": null
+        },
+        {
+          "title": "7G. Dialect Phrasing (Bhojpuri Yellow Rust) -> Correct Grounded Advice",
+          "passed": true,
+          "details": {
+            "status_code": 200,
+            "reply_snippet": "किसान भाई, गेहूं की पत्तियों पर हल्दी जैसा पाउडर और पीली धारियां 'पीला रतुआ' (Yellow Rust / Puccinia"
+          },
+          "error": null
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

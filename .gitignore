@@ -1,0 +1,44 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing & Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+frontend/dist/
+
+# SQLite & Persistent Local DBs (do not commit farmer runtime data)
+*.sqlite3
+*.db
+data/*.db
+data/*.sqlite3
+
+# Audio & Media artifacts
+*.log
+backend/test_audio.wav
+tests/frontend_stress/wav_output/*.wav
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.agents/

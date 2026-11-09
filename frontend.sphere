@@ -1,0 +1,14 @@
+# ==============================================================================
+# KisanSaathi-AI Frontend Sphere Configuration
+# Lightweight runtime for React + Vite production interface
+# ==============================================================================
+
+name = "kisansaathi-frontend"
+description = "Production Frontend Interface for KisanSaathi-AI"
+version = "1.0.0"
+
+[env]
+NODE_ENV = "production"
+
+# Serves precompiled Vite dist bundle
+entrypoint = "npx --yes serve -s frontend/dist -l 3000"
