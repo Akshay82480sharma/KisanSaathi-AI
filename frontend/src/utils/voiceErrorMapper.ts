@@ -44,7 +44,7 @@ export function mapMediaErrorToVoiceError(err: unknown): VoiceError {
       return {
         code: 'UNKNOWN_ERROR',
         hindiMessage: 'आवाज़ रिकॉर्ड करने में त्रुटि हुई।',
-        englishMessage: error.message || 'An error occurred while accessing the microphone.',
+        englishMessage: error?.message || 'An error occurred while accessing the microphone.',
         actionGuidanceHindi: 'कृपया पृष्ठ को रीफ़्रेश करें और पुनः प्रयास करें।',
         actionGuidanceEnglish: 'Please refresh the page and try again.',
       };

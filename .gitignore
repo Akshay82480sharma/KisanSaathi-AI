@@ -1,44 +1,172 @@
-# Environment & Secrets
+# ==============================================================================
+# KisanSaathi-AI — Comprehensive Git Ignore Configuration
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables, Secrets & Credentials
+# ------------------------------------------------------------------------------
 .env
 .env.*
+.env.local
+.env.*.local
+*.env
 !.env.example
+!**/.env.example
 
-# Python
+# Private Keys, Certificates & Service Account Credentials
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+*.pub
+*key*.json
+secrets.*
+credentials.json
+service_account*.json
+service-account*.json
+
+# ------------------------------------------------------------------------------
+# 2. Python & Virtual Environments
+# ------------------------------------------------------------------------------
 .venv/
 **/.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 __pycache__/
+**/*__pycache__*/**
 *.py[cod]
 *$py.class
 *.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.installed.cfg
+develop-eggs/
 
-# Testing & Coverage
+# ------------------------------------------------------------------------------
+# 3. Testing, Coverage & Type Checking
+# ------------------------------------------------------------------------------
 .pytest_cache/
+**/.pytest_cache/**
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
 coverage.xml
+*.cover
+nosetests.xml
 
-# Node / Frontend
+# ------------------------------------------------------------------------------
+# 4. Node.js & Frontend Web Client
+# ------------------------------------------------------------------------------
 node_modules/
-dist/
-build/
+**/node_modules/**
 frontend/dist/
+frontend/build/
+.npm
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# SQLite & Persistent Local DBs (do not commit farmer runtime data)
+# ------------------------------------------------------------------------------
+# 5. Databases & Local Persistence Caches
+# ------------------------------------------------------------------------------
 *.sqlite3
 *.db
+*.db-journal
+*.sqlite3-journal
 data/*.db
 data/*.sqlite3
+backend/data/*.db
+backend/data/*.sqlite3
 
-# Audio & Media artifacts
-*.log
+# ChromaDB Vector Store & Binary Embeddings Cache
+chroma/
+**/chroma/**
+**/chroma/
+data/chroma/
+backend/data/chroma/
+*.bin
+*.parquet
+
+# ------------------------------------------------------------------------------
+# 6. Audio, Video & Generated Media Artifacts
+# ------------------------------------------------------------------------------
+# Generated video binaries
+*.mp4
+*.webm
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.m4v
+
+# Generated and recorded audio files
+*.mp3
+*.ogg
+*.flac
+*.m4a
+*.aac
+*.wma
 backend/test_audio.wav
 tests/frontend_stress/wav_output/*.wav
+data/audio_uploads/
+backend/data/audio_uploads/
+evaluation/video_recording/
+evaluation/demo_audio/
+evaluation/flow_master/
+evaluation/flow_thumbs/
+evaluation/clip_frames/
+evaluation/real_app_*/
+evaluation/bilingual_demo_frames/
 
-# IDE & OS
+# Exclude generated wav while preserving canonical test fixtures
+*.wav
+!evaluation/dataset/*.wav
+
+# ------------------------------------------------------------------------------
+# 7. Temporary Dumps, Backups & System Logs
+# ------------------------------------------------------------------------------
+*.log
+*.dump
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+temp/
+tmp/
+*.sphere
+.agents/
+
+# ------------------------------------------------------------------------------
+# 8. IDE, Editor & OS Artifacts
+# ------------------------------------------------------------------------------
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
-.agents/

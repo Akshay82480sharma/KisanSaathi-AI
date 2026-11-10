@@ -9,6 +9,7 @@
 
 # Dependency and virtual environment directories
 node_modules
+**/node_modules
 .venv
 venv
 env
@@ -20,6 +21,7 @@ __pycache__
 # Testing and coverage artifacts
 .pytest_cache
 .coverage
+.coverage.*
 htmlcov
 .ruff_cache
 .mypy_cache
@@ -28,17 +30,50 @@ htmlcov
 dist
 build
 *.egg-info
+frontend/dist
+frontend/build
 
 # Agent metadata and audit workspaces
 .agents
 .gemini
 
-# Ephemeral runtime data and local SQLite databases
+# Ephemeral runtime data, vector cache, and local SQLite databases
 data/*.db
 data/*.sqlite
 data/*.sqlite3
 data/audio_uploads/*
+data/chroma/*
+backend/data/chroma/*
+*.bin
+*.parquet
+
+# Large media binaries
+*.mp4
+*.webm
+*.avi
+*.mov
+*.mkv
+*.wav
+!evaluation/dataset/*.wav
+evaluation/flow_master
+evaluation/flow_thumbs
+evaluation/clip_frames
+evaluation/real_app_*
+evaluation/bilingual_demo_frames
 
 # Secrets and local environment files
 .env
-*.env.local
+.env.*
+.env.local
+.env.*.local
+*.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+*.cert
+*key*.json
+secrets.*
+credentials.json
+service_account*.json
+service-account*.json

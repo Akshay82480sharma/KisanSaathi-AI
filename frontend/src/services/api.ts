@@ -334,3 +334,56 @@ export async function getCropVoiceSummary(payload: VoiceSummaryRequest): Promise
   const audioBlob = await res.blob();
   return { audioBlob, responseText };
 }
+
+/**
+ * 11. Standalone Speech-to-Text API (Gnani Prisma v2.5)
+ */
+export async function postTranscribe(audioBlob: Blob): Promise<{
+  transcript: string;
+  confidence: number;
+  language: string;
+  latency_ms: number;
+}> {
+  const formData = new FormData();
+  const filename = audioBlob.type.includes('webm') ? 'recording.webm' : 'recording.wav';
+  formData.append('audio_file', audioBlob, filename);
+
+  const res = await fetch(`${BASE_URL}/voice/transcribe`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!res.ok) {
+    await handleResponseError(res);
+  }
+
+  return await res.json();
+}
+
+/**
+ * 12. Standalone Text-to-Speech API (Gnani Timbre v2.5)
+ */
+export async function postSynthesize(
+  text: string,
+  voiceId: string = 'Nalini',
+  speed: number = 1.0
+): Promise<{ audioBlob: Blob; latencyMs: number }> {
+  const startTime = performance.now();
+  const res = await fetch(`${BASE_URL}/voice/synthesize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text,
+      voice_id: voiceId,
+      speed,
+    }),
+  });
+
+  if (!res.ok) {
+    await handleResponseError(res);
+  }
+
+  const audioBlob = await res.blob();
+  const latencyMs = performance.now() - startTime;
+  return { audioBlob, latencyMs };
+}

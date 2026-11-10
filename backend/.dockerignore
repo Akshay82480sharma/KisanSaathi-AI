@@ -20,6 +20,7 @@ env
 # Testing and coverage caches
 .pytest_cache
 .coverage
+.coverage.*
 htmlcov
 .ruff_cache
 .mypy_cache
@@ -31,7 +32,28 @@ dist
 
 # Agent metadata
 .agents
+.gemini
+
+# Runtime data and vector cache
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/audio_uploads/*
+data/chroma/*
+*.bin
+*.parquet
 
 # Secrets
 .env
-*.env.local
+.env.*
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+*.cert
+*key*.json
+secrets.*
+credentials.json
+service_account*.json
+service-account*.json

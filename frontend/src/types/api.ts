@@ -312,3 +312,16 @@ export interface VoiceSummaryRequest {
   key_advice_hindi?: string;
 }
 
+export interface STTResponse {
+  transcript: string;
+  confidence: number;
+  language: string;
+  latency_ms: number;
+}
+
+export interface TTSRequest {
+  text: string;
+  voice_id?: string;
+  speed?: number;
+}
+
