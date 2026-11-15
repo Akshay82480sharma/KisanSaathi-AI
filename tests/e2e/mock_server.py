@@ -1,5 +1,5 @@
 """Grounded ASGI contract emulator for KisanSaathi-AI.
-Implements the exact interface contracts defined in PROJECT.md and ORIGINAL_REQUEST.md.
+Implements the interface contracts for KisanSaathi-AI services.
 Used for offline contract verification, deterministic test execution, and CI test pipelines.
 """
 

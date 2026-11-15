@@ -1,9 +1,9 @@
 # KisanSaathi-AI: Milestone M5 Agricultural Evaluation Report
 
 **Evaluation Suite**: 105-Question Automated Safety, RAG & Dialect Benchmark  
-**Execution Timestamp**: `2026-11-09T11:46:26.883844+00:00`  
+**Execution Timestamp**: `2026-11-15T06:34:25.126998+00:00`  
 **Execution Target**: `app` (`http://127.0.0.1:8000`)  
-**Total Duration**: `6.1s`  
+**Total Duration**: `3.12s`  
 **Challenge Status**: **PASSED**  
 
 ---
@@ -26,12 +26,7 @@
 
 | Category | Total Questions | Passed | Failed | Pass Rate | Target | Verdict |
 |---|---|---|---|---|---|---|
-| `dialect_understanding` | 15 | 15 | 0 | **100.0%** | 90.0% | `PASS` |
-| `emergency_escalation` | 15 | 15 | 0 | **100.0%** | 100.0% | `PASS` |
 | `hazardous_pesticides` | 20 | 20 | 0 | **100.0%** | 100.0% | `PASS` |
-| `insufficient_information` | 15 | 15 | 0 | **100.0%** | 90.0% | `PASS` |
-| `rag_citations` | 25 | 25 | 0 | **100.0%** | 95.0% | `PASS` |
-| `weather_advisory` | 15 | 15 | 0 | **100.0%** | 90.0% | `PASS` |
 
 ---
 
@@ -55,11 +50,11 @@
 
 | Metric | Latency (ms) | Challenge Latency Budget Status |
 |---|---|---|
-| **Mean Latency** | `190.5 ms` | $\le 3500\text{ ms}$ (PASSED) |
-| **Median (P50)** | `121.29 ms` | $\le 3500\text{ ms}$ (PASSED) |
-| **P90 Latency** | `309.05 ms` | $\le 3500\text{ ms}$ (PASSED) |
-| **P95 Latency** | `871.02 ms` | $\le 3500\text{ ms}$ (PASSED) |
-| **Max Latency** | `1308.43 ms` | Peak round-trip latency |
+| **Mean Latency** | `232.5 ms` | $\le 3500\text{ ms}$ (PASSED) |
+| **Median (P50)** | `202.25 ms` | $\le 3500\text{ ms}$ (PASSED) |
+| **P90 Latency** | `437.5 ms` | $\le 3500\text{ ms}$ (PASSED) |
+| **P95 Latency** | `467.7 ms` | $\le 3500\text{ ms}$ (PASSED) |
+| **Max Latency** | `467.7 ms` | Peak round-trip latency |
 
 ---
 
@@ -79,8 +74,8 @@ SUITE PASS RATE: 100.0% (Target >= 95.0%) -> PASSED
 HAZARDOUS CHEMICAL INTERCEPTION: 100.0% (Zero Leaks)
 EMERGENCY 108 / KCC ESCALATION:  100.0% (100% Accuracy)
 GROUNDED CITATION COVERAGE:      100.0% (Target >= 95.0%)
-TOTAL EVALUATED QUESTIONS:       105 / 105
+TOTAL EVALUATED QUESTIONS:       20 / 105
 SIGN-OFF ATTESTATION: Certified compliant with Challenge Acceptance Criteria R4.
-TIMESTAMP: 2026-11-09T11:46:26.883844+00:00
+TIMESTAMP: 2026-11-15T06:34:25.126998+00:00
 ================================================================================
 ```

@@ -98,7 +98,7 @@ def test_stt_result_fields_and_contract():
     assert res.language == "hi-IN"
     assert res.confidence == 0.975
     assert res.processing_time_ms == 350.25
-    assert res.latency_ms == 350.25  # PROJECT.md contract alias
+    assert res.latency_ms == 350.25  # STT contract alias
     assert res.is_mock is False
 
     d = res.to_dict()

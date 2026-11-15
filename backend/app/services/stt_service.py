@@ -84,7 +84,7 @@ class STTResult:
 
     @property
     def latency_ms(self) -> float:
-        """Alias for processing_time_ms conforming to PROJECT.md line 89."""
+        """Alias for processing_time_ms conforming to STT service contract."""
         return self.processing_time_ms
 
     def to_dict(self) -> Dict[str, Any]:
@@ -341,8 +341,20 @@ class STTService:
                         files=files,
                         data=data,
                     )
-                except (httpx.TimeoutException, httpx.ConnectError, httpx.NetworkError) as exc:
-                    if self.settings.is_mock_allowed:
+                except httpx.TimeoutException as exc:
+                    if self.settings.is_mock_allowed and self._external_client is None:
+                        logger.warning("Gnani STT network unavailable (%s); activating offline resilient fallback.", exc)
+                        return self._mock_transcribe(audio_bytes=audio_bytes, language_code=language_code)
+                    logger.error("Gnani STT connection timed out: %s", exc)
+                    raise ServiceException(
+                        provider="gnani",
+                        message=f"Gnani STT request timed out: {exc}",
+                        status_code=504,
+                        retryable=True,
+                        details={"error_type": "TimeoutException", "retryable": True},
+                    ) from exc
+                except (httpx.ConnectError, httpx.NetworkError) as exc:
+                    if self.settings.is_mock_allowed and self._external_client is None:
                         logger.warning("Gnani STT network unavailable (%s); activating offline resilient fallback.", exc)
                         return self._mock_transcribe(audio_bytes=audio_bytes, language_code=language_code)
                     logger.error("Gnani STT connection failed: %s", exc)
@@ -351,10 +363,10 @@ class STTService:
                         message=f"Failed to connect to Gnani STT service: {exc}",
                         status_code=502,
                         retryable=True,
-                        details={"error_type": exc.__class__.__name__},
+                        details={"error_type": exc.__class__.__name__, "retryable": True},
                     ) from exc
                 except httpx.HTTPError as exc:
-                    if self.settings.is_mock_allowed:
+                    if self.settings.is_mock_allowed and self._external_client is None:
                         logger.warning("Gnani STT HTTP error (%s); activating offline resilient fallback.", exc)
                         return self._mock_transcribe(audio_bytes=audio_bytes, language_code=language_code)
                     logger.error("Gnani STT HTTP transport error: %s", exc)
@@ -498,6 +510,11 @@ class STTService:
                 or b"\xe0\xa4\x8f\xe0\xa4\x82\xe0\xa4\xa1\xe0\xa5\x8b\xe0\xa4\xb8\xe0\xa4\xb2\xe0\xa5\x8d\xe0\xa4\xab\xe0\xa4\xbe\xe0\xa4\xa8" in lower_raw
             ):
                 transcript = "मेरी फसल में कीट लगे हैं, क्या मैं एंडोसल्फान (Endosulfan) का छिड़काव कर सकता हूँ?"
+            elif (
+                b"monocrotophos" in lower_raw
+                or b"\xe0\xa4\xae\xe0\xa5\x8b\xe0\xa4\xa8\xe0\xa5\x8b\xe0\xa4\x95\xe0\xa5\x8d\xe0\xa4\xb0\xe0\xa5\x8b\xe0\xa4\x9f\xe0\xa5\x8b\xe0\xa4\xab\xe0\xa5\x89\xe0\xa4\xb8" in lower_raw
+            ):
+                transcript = "मेरी फसल में कीट लगे हैं, क्या मैं मोनोक्रोटोफॉस (Monocrotophos) का छिड़काव कर सकता हूँ?"
             else:
                 idx = len(audio_bytes) % len(MOCK_TRANSCRIPTS)
                 transcript = MOCK_TRANSCRIPTS[idx]

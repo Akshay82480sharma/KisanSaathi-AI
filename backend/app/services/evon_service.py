@@ -37,6 +37,8 @@ class EvonLLMService:
         self.model_name = getattr(self.settings, "GNANI_EVON_MODEL", "gnani/gnani-evon-v3.3-30B-A3B")
         self.api_base_url = getattr(self.settings, "GNANI_EVON_URL", "http://localhost:8000/v1").rstrip("/")
         self.timeout_seconds = 15.0
+        self._vllm_available: Optional[bool] = None
+        self._last_probe_time: float = 0.0
 
     async def generate_response(
         self,
@@ -69,20 +71,31 @@ class EvonLLMService:
         t_start = time.perf_counter()
         target_url = f"{self.api_base_url}/chat/completions"
 
-        # Attempt live inference against vLLM server
-        try:
-            async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
-                res = await client.post(target_url, json=payload)
-                if res.status_code == 200:
-                    data = res.json()
-                    choices = data.get("choices", [])
-                    if choices and "message" in choices[0]:
-                        reply = choices[0]["message"].get("content", "").strip()
-                        latency_ms = (time.perf_counter() - t_start) * 1000.0
-                        logger.info("Gnani Evon v3.3 live inference completed in %.1f ms", latency_ms)
-                        return reply, latency_ms
-        except Exception as exc:
-            logger.debug("Live vLLM connection to %s not available (%s), using native ICAR grounding", target_url, exc)
+        # Check circuit breaker before attempting live vLLM inference
+        should_probe = (
+            self._vllm_available is not False
+            or (time.time() - self._last_probe_time) > 30.0
+        )
+
+        if should_probe:
+            try:
+                # Fast connect timeout prevents socket hangs when vLLM is offline
+                probe_timeout = httpx.Timeout(self.timeout_seconds, connect=0.15)
+                async with httpx.AsyncClient(timeout=probe_timeout) as client:
+                    res = await client.post(target_url, json=payload)
+                    if res.status_code == 200:
+                        data = res.json()
+                        choices = data.get("choices", [])
+                        if choices and "message" in choices[0]:
+                            reply = choices[0]["message"].get("content", "").strip()
+                            latency_ms = (time.perf_counter() - t_start) * 1000.0
+                            logger.info("Gnani Evon v3.3 live inference completed in %.1f ms", latency_ms)
+                            self._vllm_available = True
+                            return reply, latency_ms
+            except Exception as exc:
+                self._vllm_available = False
+                self._last_probe_time = time.time()
+                logger.debug("Live vLLM connection to %s not available (%s), using native ICAR grounding", target_url, exc)
 
         # High-fidelity ICAR grounded synthesis fallback when vLLM is offline/mock
         latency_ms = (time.perf_counter() - t_start) * 1000.0
