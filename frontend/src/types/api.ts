@@ -32,6 +32,11 @@ export interface VoiceQueryResponse {
   citedSources: CitedSource[];
   totalLatencyMs: number;
   conversationId: string;
+  escalated: boolean;
+  /** The server had no speech service, so the transcript is not what was said. */
+  heardSimulated: boolean;
+  /** The audio is a test tone, not a voice. */
+  speechSimulated: boolean;
 }
 
 export type SeverityLevel = 'None' | 'Low' | 'Moderate' | 'High' | 'Severe' | 'Unknown';
@@ -79,6 +84,10 @@ export interface WeatherResponse {
   rain_prob_pct: number;
   spray_feasible: boolean;
   advisory: string;
+  advisory_en: string;
+  wind_speed_kmh: number;
+  /** Live weather failed: these are sample values and must not be shown as today's. */
+  simulated: boolean;
 }
 
 export interface MessageRecord {
@@ -102,15 +111,6 @@ export interface HistoryResponse {
   farmer_id: string;
   total_conversations: number;
   conversations: ConversationSummary[];
-}
-
-export interface FarmerProfile {
-  farmer_id: string;
-  name: string;
-  phone_number: string;
-  district: string;
-  state: string;
-  crops: string[];
 }
 
 export interface FeedbackRequest {
@@ -152,9 +152,9 @@ export interface SoilParameterDetail {
 export interface SoilAmendment {
   title: string;
   title_hindi: string;
-  action: string;
-  action_hindi: string;
-  priority: 'low' | 'medium' | 'high' | 'critical';
+  material: string;
+  dosage: string;
+  reason_hindi: string;
 }
 
 export interface SoilAnalysisResponse {
@@ -240,7 +240,7 @@ export interface CropCandidate {
   matching_tier: string;
   matching_tier_hindi: string;
   sowing_window: string;
-  duration_days: number;
+  duration_days: string;
   primary_advantages_hindi: string[];
   cautions_and_risks_hindi: string[];
   scores_breakdown: {

@@ -25,7 +25,7 @@ from app.core.security import (
     register_active_secret,
     scrub_secrets,
 )
-from app.db.session import check_db_health, engine
+from app.db.session import check_db_health, engine, init_db
 from sqlalchemy.engine import make_url
 import urllib.parse
 
@@ -122,6 +122,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         db_healthy = await check_db_health(engine)
         if db_healthy:
             app.state.services["database"] = "connected"
+            await init_db(engine)  # Only creates what is missing
             logger.info("Database connection: VERIFIED")
         else:
             app.state.services["database"] = "unavailable"

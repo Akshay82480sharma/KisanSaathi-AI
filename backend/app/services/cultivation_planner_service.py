@@ -44,6 +44,10 @@ class FarmCultivationPlan:
     harvest_and_mandi_strategy_hindi: str
 
 
+class PlanNotAvailableError(ValueError):
+    """There is no cultivation plan for this crop yet."""
+
+
 class CultivationPlannerService:
     """Generates stage-by-stage agronomic roadmaps tailored to farm soil and crop choice."""
 
@@ -55,6 +59,10 @@ class CultivationPlannerService:
     ) -> FarmCultivationPlan:
         """Create complete 6-stage cultivation roadmap."""
         cid = (crop_id or "wheat").lower()
+
+        # Another crop's steps and doses would be wrong advice, so say there is no plan.
+        if "pea" in cid and "chickpea" not in cid:
+            raise PlanNotAvailableError(crop_id)
 
         # Calculate fertilizer requirements customized to soil test
         # Standard ICAR state recommendation for Wheat in Western UP: 120:60:40 kg N:P2O5:K2O per ha
@@ -81,6 +89,12 @@ class CultivationPlannerService:
             k_status = soil_report.parameters.get("potassium")
             if k_status and k_status.rating.value == "LOW":
                 mop_per_acre = 0.75
+
+        # The numbers above are for wheat. The other crops use the bags named in their own steps below.
+        own_bags = {"mustard": (1.0, 1.0, 0.0), "chickpea": (0.0, 1.0, 0.0), "potato": (2.0, 1.5, 1.0)}
+        for name, bags in own_bags.items():
+            if name in cid:
+                urea_per_acre, dap_per_acre, mop_per_acre = bags
 
         total_urea = round(urea_per_acre * farm_size_acres, 1)
         total_dap = round(dap_per_acre * farm_size_acres, 1)

@@ -1,11 +1,11 @@
 {
-  "name": "KisanSaathi-AI | किसान साथी",
+  "name": "किसान साथी | KisanSaathi",
   "short_name": "KisanSaathi",
-  "description": "Voice-First Agricultural AI Assistant for Indian Farmers",
+  "description": "Farming help in Hindi and English",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fdf8f6",
-  "theme_color": "#15803d",
+  "background_color": "#f1f4ee",
+  "theme_color": "#1f4d2b",
   "icons": [
     {
       "src": "/favicon.svg",

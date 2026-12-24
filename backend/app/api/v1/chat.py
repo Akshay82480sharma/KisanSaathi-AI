@@ -546,7 +546,9 @@ async def send_chat_message(
             weather_summary = await weather_service.get_advisory(
                 lat=request.latitude, lon=request.longitude
             )
-            if not weather_summary.spray_feasible:
+            if weather_summary.simulated:
+                weather_adv = None  # No live reading, so no advice based on one
+            elif not weather_summary.spray_feasible:
                 weather_adv = f"{weather_summary.district} क्षेत्र: {weather_summary.advisory}"
             else:
                 weather_adv = (

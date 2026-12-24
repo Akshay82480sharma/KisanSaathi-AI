@@ -19,6 +19,9 @@ class WeatherAdvisoryResponse(BaseModel):
     rain_prob_pct: int = Field(..., description="Precipitation probability percentage")
     spray_feasible: bool = Field(..., description="True if weather is favorable for spraying")
     advisory: str = Field(..., description="Localized agricultural spray advice in Hindi")
+    advisory_en: str = Field("", description="The same advice in English")
+    wind_speed_kmh: float = Field(0.0, description="Current wind speed in km/h")
+    simulated: bool = Field(False, description="True when live weather failed and these are sample values")
 
 
 @router.get(
@@ -44,4 +47,7 @@ async def get_weather_advisory(
         rain_prob_pct=summary.rain_prob_pct,
         spray_feasible=summary.spray_feasible,
         advisory=summary.advisory,
+        advisory_en=summary.advisory_en,
+        wind_speed_kmh=round(summary.wind_speed_kmh, 1),
+        simulated=summary.simulated,
     )

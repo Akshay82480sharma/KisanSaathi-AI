@@ -30,6 +30,7 @@ from app.services.crop_recommendation_service import (
 from app.services.cultivation_planner_service import (
     CultivationPlannerService,
     FarmCultivationPlan,
+    PlanNotAvailableError,
     get_cultivation_planner_service,
 )
 from app.services.profitability_service import (
@@ -291,6 +292,11 @@ async def recommend_crops(
         await db.commit()
     except Exception as exc:
         logger.warning("Could not persist farm profile to DB (continuing with response): %s", exc)
+        try:
+            # Otherwise the broken transaction turns a good answer into a 500 when the request ends
+            await db.rollback()
+        except Exception as rollback_exc:
+            logger.warning("Rollback after failed save also failed: %s", rollback_exc)
 
     return {
         "status": "success",
@@ -329,11 +335,19 @@ async def generate_cultivation_plan(
             sulphur_ppm=payload.soil.sulphur_ppm,
         )
 
-    plan = planner_service.generate_plan(
-        crop_id=payload.crop_id,
-        farm_size_acres=payload.farm_size_acres,
-        soil_report=soil_rep,
-    )
+    try:
+        plan = planner_service.generate_plan(
+            crop_id=payload.crop_id,
+            farm_size_acres=payload.farm_size_acres,
+            soil_report=soil_rep,
+        )
+    except PlanNotAvailableError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="There is no cultivation plan for this crop yet.",
+        ) from exc
+
+    bags = plan.total_fertilizer_budget_bags
 
     stages_list: List[Dict[str, Any]] = []
     for stg in plan.stages:
@@ -357,7 +371,11 @@ async def generate_cultivation_plan(
         "variety_selected": plan.variety_selected,
         "farm_size_acres": plan.farm_size_acres,
         "seed_rate_recommendation": plan.seed_rate_recommendation,
-        "total_fertilizer_budget_bags": plan.total_fertilizer_budget_bags,
+        "total_fertilizer_budget_bags": {
+            "urea_bags_45kg": bags["यूरिया (Urea 45kg Bags)"],
+            "dap_bags_50kg": bags["डीएपी (DAP 50kg Bags)"],
+            "mop_bags_50kg": bags["पोटाश (MOP 50kg Bags)"],
+        },
         "stages": stages_list,
         "quality_maximization_plan_hindi": plan.quality_maximization_plan_hindi,
         "harvest_and_mandi_strategy_hindi": plan.harvest_and_mandi_strategy_hindi,
@@ -388,6 +406,7 @@ async def generate_voice_summary(
         "X-Response-Text": urllib.parse.quote(spoken_script),
         "X-Transcript": urllib.parse.quote(f"फसल सिफारिश: {payload.top_crop_name_hindi}"),
         "X-Latency-TTS-Ms": str(int(round(tts_res.latency_ms))),
+        "X-Speech-Simulated": "1" if getattr(tts_res, "is_mock", False) is True else "0",
     }
 
     return Response(

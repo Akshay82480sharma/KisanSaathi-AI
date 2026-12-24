@@ -1,132 +1,94 @@
-import React, { useState } from 'react';
-import { Mic, MessageSquareText, Leaf, CloudSun, TrendingUp } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Camera, CloudSun, History as HistoryIcon, MessageCircle, Sprout } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
-import { Header } from './components/common/Header';
-import { EmergencyBanner } from './components/common/EmergencyBanner';
-import { VoiceConsultation } from './components/voice/VoiceConsultation';
-import { ChatInterface } from './components/chat/ChatInterface';
-import { CropDiseaseUploader } from './components/crop/CropDiseaseUploader';
-import { CropIntelligenceDashboard } from './components/crop/CropIntelligenceDashboard';
-import { WeatherWidget } from './components/weather/WeatherWidget';
-import { ConversationHistory } from './components/history/ConversationHistory';
-import { WeatherResponse } from './types/api';
+import { Ask } from './components/ask/Ask';
+import { CropAdvisor } from './components/crops/CropAdvisor';
+import { LeafCheck } from './components/leaf/LeafCheck';
+import { SprayWeather } from './components/spray/SprayWeather';
+import { History } from './components/history/History';
+import { VoiceTest } from './components/voice/VoiceTest';
 
-type ActiveTab = 'voice' | 'chat' | 'advisor' | 'crop' | 'weather';
+const TABS = [
+  { id: 'ask', hi: 'सवाल पूछें', en: 'Ask', Icon: MessageCircle },
+  { id: 'crops', hi: 'फसल चुनें', en: 'Crops', Icon: Sprout },
+  { id: 'leaf', hi: 'पत्ती जांच', en: 'Leaf', Icon: Camera },
+  { id: 'spray', hi: 'छिड़काव', en: 'Spray', Icon: CloudSun },
+] as const;
+
+const PAGES = [...TABS.map((t) => t.id), 'voice-test'] as string[];
+
+function currentPage(): string {
+  const page = window.location.hash.replace(/^#\/?/, '');
+  return PAGES.includes(page) ? page : 'ask';
+}
 
 export const App: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, toggleLanguage, tr } = useLanguage();
+  const [page, setPage] = useState(currentPage);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('advisor');
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const [currentWeather, setCurrentWeather] = useState<WeatherResponse | null>(null);
-  const [emergencyAlert, setEmergencyAlert] = useState<string | null>(null);
+  useEffect(() => {
+    const onChange = () => {
+      setPage(currentPage());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
 
-  const handleEmergencyDetected = (alert: string) => {
-    setEmergencyAlert(alert);
-  };
-
-  const navTabs: { id: ActiveTab; label: string; icon: React.ReactNode }[] = [
-    {
-      id: 'voice',
-      label: t.tabs.voice,
-      icon: <Mic className="w-5 h-5" />,
-    },
-    {
-      id: 'advisor',
-      label: t.tabs.cropAdvisor,
-      icon: <TrendingUp className="w-5 h-5" />,
-    },
-    {
-      id: 'chat',
-      label: t.tabs.chat,
-      icon: <MessageSquareText className="w-5 h-5" />,
-    },
-    {
-      id: 'crop',
-      label: t.tabs.cropDoctor,
-      icon: <Leaf className="w-5 h-5" />,
-    },
-    {
-      id: 'weather',
-      label: t.tabs.weather,
-      icon: <CloudSun className="w-5 h-5" />,
-    },
-  ];
+  const tabs = (inHeader: boolean) =>
+    TABS.map(({ id, hi, en, Icon }) => (
+      <a
+        key={id}
+        href={`#/${id}`}
+        aria-current={page === id ? 'page' : undefined}
+        className={
+          inHeader
+            ? `flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 text-base font-medium ${page === id ? 'bg-mustard text-ink' : 'text-white hover:bg-white/10'}`
+            : `flex min-h-[60px] flex-col items-center justify-center gap-0.5 border-t-[3px] text-[13px] font-medium leading-tight ${page === id ? 'border-leaf text-leaf' : 'border-transparent text-muted'}`
+        }
+      >
+        <Icon className={inHeader ? 'h-5 w-5' : 'h-6 w-6'} aria-hidden="true" />
+        {tr(hi, en)}
+      </a>
+    ));
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-emerald-100 selection:text-emerald-900 pb-20 sm:pb-8">
-      {/* Top Header */}
-      <Header
-        weather={currentWeather}
-        onOpenHistory={() => setIsHistoryOpen(true)}
-        onOpenWeather={() => setActiveTab('weather')}
-      />
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:p-3" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
+        {tr('सीधे मुख्य हिस्से पर जाएं', 'Skip to the main part')}
+      </a>
+      <header className="sticky top-0 z-30 bg-leaf text-white">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
+          <a href="#/ask" className="flex items-center gap-2.5 whitespace-nowrap text-xl font-bold">
+            <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-md" />
+            {tr('किसान साथी', 'KisanSaathi')}
+          </a>
+          <nav aria-label={tr('मुख्य', 'Main')} className="hidden gap-1 md:flex">{tabs(true)}</nav>
+          <div className="flex items-center gap-1">
+            <button type="button" id="history-button" onClick={() => setHistoryOpen(true)} aria-label={tr('पुराने सवाल', 'Past questions')} className="grid h-12 w-12 place-items-center rounded-lg hover:bg-white/10">
+              <HistoryIcon className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button type="button" id="language" onClick={toggleLanguage} lang={language === 'hi' ? 'en' : 'hi'} className="min-h-[44px] rounded-lg border border-white/40 px-3.5 font-medium hover:bg-white/10">
+              {language === 'hi' ? 'English' : 'हिन्दी'}
+            </button>
+          </div>
+        </div>
+      </header>
 
-      {/* Emergency Alert Banner (Shown on critical pesticide / medical events) */}
-      {emergencyAlert && (
-        <EmergencyBanner
-          alertMessage={emergencyAlert}
-          onDismiss={() => setEmergencyAlert(null)}
-        />
-      )}
-
-      {/* Tab Navigation Bar (Centered Desktop Pills / Sticky Bottom Mobile Bar) */}
-      <div className="max-w-2xl mx-auto w-full px-4 pt-4">
-        <nav
-          className="bg-white/90 backdrop-blur-md border border-stone-200/90 rounded-2xl p-1.5 shadow-xs flex items-center justify-between gap-1"
-          aria-label="Navigation Tabs"
-        >
-          {navTabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 px-2 rounded-xl text-xs sm:text-sm font-black transition-all active:scale-98 touch-target-accessible ${
-                  isActive
-                    ? 'bg-gradient-to-r from-emerald-600 to-kisan-green-800 text-white shadow-md shadow-emerald-700/20'
-                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
-                }`}
-              >
-                {tab.icon}
-                <span className="hidden xs:inline">{tab.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Main View Area */}
-      <main id="main-content" className="flex-1 w-full max-w-5xl mx-auto py-2">
-        {activeTab === 'voice' && (
-          <VoiceConsultation onEmergencyDetected={handleEmergencyDetected} />
-        )}
-
-        {activeTab === 'advisor' && <CropIntelligenceDashboard />}
-
-        {activeTab === 'chat' && (
-          <ChatInterface onEmergencyDetected={handleEmergencyDetected} />
-        )}
-
-        {activeTab === 'crop' && <CropDiseaseUploader />}
-
-        {activeTab === 'weather' && (
-          <WeatherWidget
-            onWeatherFetched={(w) => setCurrentWeather(w)}
-          />
-        )}
+      <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-28 pt-5 outline-none md:pb-10 md:pt-8">
+        {page === 'ask' && <Ask />}
+        {page === 'crops' && <CropAdvisor />}
+        {page === 'leaf' && <LeafCheck />}
+        {page === 'spray' && <SprayWeather />}
+        {page === 'voice-test' && <VoiceTest />}
       </main>
 
-      {/* Slide-out Consultation History Drawer */}
-      <ConversationHistory
-        isOpen={isHistoryOpen}
-        onClose={() => setIsHistoryOpen(false)}
-      />
+      <nav aria-label={tr('मुख्य', 'Main')} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+        {tabs(false)}
+      </nav>
 
-      {/* Accessible Footer */}
-      <footer className="text-center py-4 text-xs font-semibold text-stone-400 border-t border-stone-200/60 mt-auto">
-        <span>KisanSaathi-AI • भारतीय कृषि अनुसंधान परिषद (ICAR) प्रमाणित परामर्श</span>
-      </footer>
+      {historyOpen && <History onClose={() => setHistoryOpen(false)} />}
     </div>
   );
 };

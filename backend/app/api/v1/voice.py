@@ -42,6 +42,7 @@ class STTResponse(BaseModel):
     confidence: float = Field(default=1.0, description="Speech recognition confidence score")
     language: str = Field(default="hi-IN", description="Detected language code")
     latency_ms: float = Field(default=0.0, description="Transcription turnaround time in milliseconds")
+    simulated: bool = False  # True when no speech service answered and this is a sample sentence
 
 
 class TTSRequest(BaseModel):
@@ -104,6 +105,9 @@ async def voice_chat(
         "X-Cited-Sources": json.dumps(result.cited_sources or [], ensure_ascii=True),
         "X-Latency-E2E-Ms": f"{result.total_latency_ms:.1f}",
         "X-Conversation-Id": str(result.conversation_id),
+        "X-Escalated": "1" if result.escalated else "0",
+        "X-Heard-Simulated": "1" if result.heard_simulated else "0",
+        "X-Speech-Simulated": "1" if result.speech_simulated else "0",
     }
 
     return Response(
@@ -140,6 +144,7 @@ async def transcribe(
         confidence=result.confidence,
         language=result.language,
         latency_ms=result.latency_ms,
+        simulated=getattr(result, "is_mock", False) is True,
     )
 
 
@@ -169,4 +174,5 @@ async def synthesize(
     return Response(
         content=result.audio_bytes,
         media_type=result.content_type or "audio/wav",
+        headers={"X-Speech-Simulated": "1" if getattr(result, "is_mock", False) is True else "0"},
     )

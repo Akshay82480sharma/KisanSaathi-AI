@@ -6,6 +6,8 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: Translations;
+  /** The Hindi or the English text, whichever is chosen. */
+  tr: (hi: string, en: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -34,6 +36,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLanguage,
     toggleLanguage,
     t: translations[language],
+    tr: (hi, en) => (language === 'hi' ? hi : en),
   };
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

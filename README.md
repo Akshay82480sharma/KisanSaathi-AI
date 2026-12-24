@@ -80,12 +80,10 @@ KisanSaathi-AI integrates the official **Gnani AI Foundation Model Suite** acros
 ```mermaid
 flowchart TD
     subgraph Client_Layer["👨‍🌾 Farmer Client Layer (React 18 + TypeScript + Vite)"]
-        UI["Voice UI / BigMicButton"]
+        UI["Hindi / English screens"]
         Rec["16-bit PCM WAV Audio Recorder (16kHz)"]
         Player["HTML5 Web Audio Player (24kHz HD)"]
-        Viz["Live Canvas Waveform Visualizer"]
         UI --> Rec
-        UI --> Viz
         Player --> UI
     end
 
@@ -152,7 +150,7 @@ sequenceDiagram
     participant Timbre as 🔊 Gnani Timbre v2.5 TTS
     participant DB as 💾 Database (QueryLog & History)
 
-    Farmer->>Browser: Taps BigMicButton & speaks in Hindi / dialect
+    Farmer->>Browser: Taps the microphone & speaks in Hindi / dialect
     Browser->>Browser: Encodes 16kHz 16-bit PCM WAV in real time
     Browser->>Gateway: POST /api/v1/voice/chat (multipart audio/wav)
     Gateway->>Orch: Passes raw audio buffer & GPS coordinates
@@ -187,7 +185,7 @@ sequenceDiagram
   - `घेंघवा` / `इल्ली` $\rightarrow$ Gram Pod Borer (*Helicoverpa armigera*)
   - `पियरका रतुआ` $\rightarrow$ Wheat Yellow Rust (*Puccinia striiformis*)
   - `भुआल फतिंगा` $\rightarrow$ Brown Plant Hopper (*Nilaparvata lugens*)
-- **In-Browser Audio Visualizer**: Live HTML5 Canvas visualizer rendering dynamic decibel waveforms during recording and playback.
+- **Honest fallbacks**: Without voice, photo or weather services the screens say so. They never show stand-in answers as real advice.
 
 ---
 
@@ -533,12 +531,12 @@ KisanSaathi-AI/
 │   └── .env.example                 # Sanitized backend configuration template
 ├── frontend/
 │   ├── src/
-│   │   ├── components/              # BigMicButton, AudioVisualizer, EmergencyBanner, Chat
+│   │   ├── components/              # ask, crops, leaf, spray, history, voice (test page)
 │   │   ├── context/                 # LanguageContext, FarmerContext
-│   │   ├── hooks/                   # useAudioRecorder (16kHz PCM), useAudioPlayer (24kHz)
+│   │   ├── hooks/                   # useAudioRecorder (16kHz PCM), useSpeaker (24kHz or phone voice)
 │   │   ├── services/                # API client with telemetry header parsing
 │   │   └── utils/                   # 16-bit PCM WAV encoder, Hindi translations, error mapper
-│   ├── tests/                       # 53 adversarial frontend tests
+│   ├── tests/                       # 48 frontend tests
 │   ├── Dockerfile                   # Multi-stage production build (Node.js 22 + Nginx Alpine)
 │   ├── nginx.conf                   # Production Nginx reverse proxy & SPA routing
 │   ├── package.json                 # Node.js dependencies

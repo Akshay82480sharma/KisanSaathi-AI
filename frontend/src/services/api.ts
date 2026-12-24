@@ -143,6 +143,9 @@ export async function postVoiceChat(
     citedSources,
     totalLatencyMs,
     conversationId,
+    escalated: headers.get('X-Escalated') === '1',
+    heardSimulated: headers.get('X-Heard-Simulated') === '1',
+    speechSimulated: headers.get('X-Speech-Simulated') === '1',
   };
 }
 
@@ -312,7 +315,7 @@ export async function getCultivationPlan(
 /**
  * 10. Voice Summary API (Gnani Timbre TTS Spoken Advisory)
  */
-export async function getCropVoiceSummary(payload: VoiceSummaryRequest): Promise<{ audioBlob: Blob; responseText: string }> {
+export async function getCropVoiceSummary(payload: VoiceSummaryRequest): Promise<{ audioBlob: Blob; responseText: string; speechSimulated: boolean }> {
   const res = await fetch(`${BASE_URL}/crop-intelligence/voice-summary`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -332,7 +335,7 @@ export async function getCropVoiceSummary(payload: VoiceSummaryRequest): Promise
   }
 
   const audioBlob = await res.blob();
-  return { audioBlob, responseText };
+  return { audioBlob, responseText, speechSimulated: res.headers.get('X-Speech-Simulated') === '1' };
 }
 
 /**
@@ -343,6 +346,7 @@ export async function postTranscribe(audioBlob: Blob): Promise<{
   confidence: number;
   language: string;
   latency_ms: number;
+  simulated?: boolean;
 }> {
   const formData = new FormData();
   const filename = audioBlob.type.includes('webm') ? 'recording.webm' : 'recording.wav';
@@ -367,7 +371,7 @@ export async function postSynthesize(
   text: string,
   voiceId: string = 'Nalini',
   speed: number = 1.0
-): Promise<{ audioBlob: Blob; latencyMs: number }> {
+): Promise<{ audioBlob: Blob; latencyMs: number; simulated: boolean }> {
   const startTime = performance.now();
   const res = await fetch(`${BASE_URL}/voice/synthesize`, {
     method: 'POST',
@@ -385,5 +389,5 @@ export async function postSynthesize(
 
   const audioBlob = await res.blob();
   const latencyMs = performance.now() - startTime;
-  return { audioBlob, latencyMs };
+  return { audioBlob, latencyMs, simulated: res.headers.get('X-Speech-Simulated') === '1' };
 }

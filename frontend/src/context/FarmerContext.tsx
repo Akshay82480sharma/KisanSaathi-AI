@@ -1,115 +1,97 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { FarmerProfile } from '../types/api';
+import React, { createContext, useCallback, useContext, useState } from 'react';
 
-interface LocationCoords {
+export interface Place {
   latitude: number;
   longitude: number;
-  district?: string;
+  hi: string;
+  en: string;
 }
+
+export const PLACES: Place[] = [
+  { hi: 'वाराणसी', en: 'Varanasi', latitude: 25.31, longitude: 82.97 },
+  { hi: 'मेरठ', en: 'Meerut', latitude: 28.98, longitude: 77.71 },
+  { hi: 'दिल्ली', en: 'Delhi', latitude: 28.61, longitude: 77.21 },
+  { hi: 'लुधियाना', en: 'Ludhiana', latitude: 30.9, longitude: 75.86 },
+  { hi: 'नागपुर', en: 'Nagpur', latitude: 21.15, longitude: 79.09 },
+  { hi: 'जयपुर', en: 'Jaipur', latitude: 26.91, longitude: 75.79 },
+  { hi: 'पटना', en: 'Patna', latitude: 25.59, longitude: 85.14 },
+  { hi: 'भोपाल', en: 'Bhopal', latitude: 23.26, longitude: 77.41 },
+];
 
 interface FarmerContextType {
   farmerId: string;
-  location: LocationCoords;
-  isLocating: boolean;
-  locationError: string | null;
-  profile: FarmerProfile;
-  requestLocation: () => Promise<void>;
-  updateLocation: (coords: LocationCoords) => void;
+  place: Place;
+  setPlace: (place: Place) => void;
+  locate: () => void;
+  locating: boolean;
+  locateFailed: boolean;
 }
 
 const FarmerContext = createContext<FarmerContextType | undefined>(undefined);
 
-// Default coordinates: Varanasi, Uttar Pradesh (Agricultural heartland)
-const DEFAULT_LOCATION: LocationCoords = {
-  latitude: 25.31,
-  longitude: 82.97,
-  district: 'Varanasi',
-};
+const ID_KEY = 'kisansaathi_farmer_id';
+const PLACE_KEY = 'kisansaathi_place';
+
+/** One random ID per device. Older versions gave every visitor the same one, which mixed up their history. */
+function loadId(): string {
+  const saved = localStorage.getItem(ID_KEY);
+  if (saved && saved !== 'farmer-demo-001') return saved;
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const id = hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+  localStorage.setItem(ID_KEY, id);
+  return id;
+}
+
+function loadPlace(): Place {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLACE_KEY) || 'null');
+    if (saved && typeof saved.latitude === 'number' && typeof saved.longitude === 'number' && saved.hi) return saved;
+  } catch {
+    // Unreadable: use the default below
+  }
+  return PLACES[0];
+}
 
 export const FarmerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [farmerId] = useState<string>(() => {
-    let id = localStorage.getItem('kisansaathi_farmer_id');
-    if (!id) {
-      // Deterministic fallback or random UUID
-      id = 'farmer-demo-001';
-      localStorage.setItem('kisansaathi_farmer_id', id);
-    }
-    return id;
-  });
+  const [farmerId] = useState(loadId);
+  const [place, setPlaceState] = useState(loadPlace);
+  const [locating, setLocating] = useState(false);
+  const [locateFailed, setLocateFailed] = useState(false);
 
-  const [location, setLocation] = useState<LocationCoords>(() => {
-    const saved = localStorage.getItem('kisansaathi_location');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        // ignore
-      }
-    }
-    return DEFAULT_LOCATION;
-  });
-
-  const [isLocating, setIsLocating] = useState(false);
-  const [locationError, setLocationError] = useState<string | null>(null);
-
-  const [profile] = useState<FarmerProfile>({
-    farmer_id: farmerId,
-    name: 'रामेश्वर सिंह (Rameshwar Singh)',
-    phone_number: '+91 98765 43210',
-    district: location.district || 'Varanasi',
-    state: 'Uttar Pradesh',
-    crops: ['गेहूं (Wheat)', 'टमाटर (Tomato)', 'सरसों (Mustard)'],
-  });
-
-  const updateLocation = useCallback((coords: LocationCoords) => {
-    setLocation(coords);
-    localStorage.setItem('kisansaathi_location', JSON.stringify(coords));
+  const setPlace = useCallback((next: Place) => {
+    setPlaceState(next);
+    setLocateFailed(false);
+    localStorage.setItem(PLACE_KEY, JSON.stringify(next));
   }, []);
 
-  const requestLocation = useCallback(async () => {
-    if (!navigator.geolocation) {
-      setLocationError('Geolocation is not supported by your browser');
-      return;
-    }
-
-    setIsLocating(true);
-    setLocationError(null);
-
+  const locate = useCallback(() => {
+    if (!navigator.geolocation) return setLocateFailed(true);
+    setLocating(true);
+    setLocateFailed(false);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setIsLocating(false);
-        const newCoords: LocationCoords = {
-          latitude: parseFloat(pos.coords.latitude.toFixed(4)),
-          longitude: parseFloat(pos.coords.longitude.toFixed(4)),
-          district: 'स्थानीय क्षेत्र (Current GPS)',
-        };
-        updateLocation(newCoords);
+      ({ coords }) => {
+        setLocating(false);
+        // Two decimals is about 1 km: enough for weather, without the exact field
+        setPlace({
+          hi: 'आपकी जगह',
+          en: 'Your location',
+          latitude: Number(coords.latitude.toFixed(2)),
+          longitude: Number(coords.longitude.toFixed(2)),
+        });
       },
-      (err) => {
-        setIsLocating(false);
-        console.warn('Geolocation error:', err);
-        setLocationError(err.message || 'Unable to retrieve location');
+      () => {
+        setLocating(false);
+        setLocateFailed(true);
       },
-      { timeout: 10000, enableHighAccuracy: true }
+      { timeout: 10000 }
     );
-  }, [updateLocation]);
-
-  useEffect(() => {
-    // Optionally request location on startup
-  }, []);
+  }, [setPlace]);
 
   return (
-    <FarmerContext.Provider
-      value={{
-        farmerId,
-        location,
-        isLocating,
-        locationError,
-        profile,
-        requestLocation,
-        updateLocation,
-      }}
-    >
+    <FarmerContext.Provider value={{ farmerId, place, setPlace, locate, locating, locateFailed }}>
       {children}
     </FarmerContext.Provider>
   );
@@ -117,8 +99,6 @@ export const FarmerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
 export function useFarmer(): FarmerContextType {
   const context = useContext(FarmerContext);
-  if (!context) {
-    throw new Error('useFarmer must be used within a FarmerProvider');
-  }
+  if (!context) throw new Error('useFarmer must be used within a FarmerProvider');
   return context;
 }

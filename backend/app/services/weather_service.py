@@ -8,7 +8,7 @@ bilingual (Hindi/English) advisories.
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 import logging
 import threading
@@ -36,6 +36,7 @@ class WeatherSummary:
     advisory: str
     advisory_en: str
     cached: bool = False
+    simulated: bool = False  # True when these are not live readings
     timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -50,6 +51,7 @@ class WeatherSummary:
             "advisory": self.advisory,
             "advisory_en": self.advisory_en,
             "cached": self.cached,
+            "simulated": self.simulated,
         }
 
 
@@ -207,6 +209,7 @@ class WeatherService:
                         advisory=cached_summary.advisory,
                         advisory_en=cached_summary.advisory_en,
                         cached=True,
+                        simulated=cached_summary.simulated,
                     )
 
         # Step 2: In test mode or offline integrity mode, use deterministic simulator
@@ -248,8 +251,13 @@ class WeatherService:
             rain_prob = 0
             if "hourly" in data and "precipitation_probability" in data["hourly"]:
                 probs = data["hourly"]["precipitation_probability"]
-                if probs and len(probs) > 0 and probs[0] is not None:
-                    rain_prob = int(probs[0])
+                # Hourly values start at midnight. What matters is the next few hours after spraying.
+                hour = str(current.get("time", ""))[:13]
+                times = [str(t)[:13] for t in data["hourly"].get("time", [])]
+                start = times.index(hour) if hour and hour in times else 0
+                ahead = [p for p in probs[start : start + 6] if p is not None]
+                if ahead:
+                    rain_prob = int(max(ahead))
             elif "daily" in data and "precipitation_probability_max" in data["daily"]:
                 daily_probs = data["daily"]["precipitation_probability_max"]
                 if daily_probs and len(daily_probs) > 0 and daily_probs[0] is not None:
@@ -278,7 +286,8 @@ class WeatherService:
                 "Open-Meteo REST API call failed (%s). Falling back to deterministic simulation.",
                 exc,
             )
-            summary = self._simulate_fallback_weather(lat, lon)
+            # Marked, so no screen shows these as today's weather. Not cached, so the next request tries again.
+            return replace(self._simulate_fallback_weather(lat, lon), simulated=True)
 
         # Update cache
         async with self._lock:

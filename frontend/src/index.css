@@ -5,50 +5,49 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* Keeps a focused field clear of the header and the bottom bar */
+    scroll-padding: 5rem 0 6rem;
   }
-
   body {
-    font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-page font-sans text-[17px] leading-relaxed text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-bold leading-snug;
+    text-wrap: balance;
+  }
+  a, button, summary, label, select {
+    touch-action: manipulation;
+  }
+  button:not(:disabled):active, a:active, summary:active {
+    opacity: 0.75;
+  }
+  dd, td, strong {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-leaf;
   }
 }
 
-/* Accessible custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f5f5f4;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Touch targets & High-contrast accessibility classes */
-.touch-target-accessible {
-  min-height: 48px;
-  min-width: 48px;
-}
-
-/* Audio wave animation */
-@keyframes wave-bounce {
-  0%, 100% {
-    transform: scaleY(0.2);
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 font-semibold leading-tight disabled:cursor-not-allowed disabled:opacity-50;
   }
-  50% {
-    transform: scaleY(1);
+  .btn-main { @apply bg-mustard text-ink enabled:hover:bg-[#ffc31f]; }
+  .btn-line { @apply border border-line bg-white text-ink enabled:hover:border-leaf; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .field {
+    @apply block min-h-[48px] w-full rounded-lg border border-[#8b9a84] bg-white px-3 text-ink;
   }
+  .field-label { @apply mb-1 block text-[15px] font-medium text-ink; }
+  .note { @apply text-[15px] leading-normal text-muted; }
 }
 
-.animate-wave-bar {
-  animation: wave-bounce 1.2s ease-in-out infinite;
-  transform-origin: bottom;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

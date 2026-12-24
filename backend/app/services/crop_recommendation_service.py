@@ -78,9 +78,8 @@ class CropRecommendationService:
             if param_key == "organic_carbon":
                 oc = param_obj.value
         # Use soil report pH if present in raw attributes
-        raw_ph = getattr(soil_report, "ph", 7.2)
-        if isinstance(raw_ph, float):
-            ph = raw_ph
+        if soil_report.ph is not None:
+            ph = float(soil_report.ph)
 
         candidates_pool = [
             {

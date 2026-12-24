@@ -24,6 +24,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
+from app.core.exceptions import AudioProcessingError
 from app.db.models import Conversation, Farmer, Message, QueryLog
 from app.services.evon_service import EvonLLMService, get_evon_service
 from app.services.rag_service import RAGService, get_rag_service
@@ -122,6 +123,8 @@ class VoiceResponse:
     safety_flag: bool = False
     blocked_substances: List[str] = field(default_factory=list)
     escalated: bool = False
+    heard_simulated: bool = False  # The question was not really recognised
+    speech_simulated: bool = False  # The audio is a test tone, not a voice
 
 
 class VoiceOrchestrator:
@@ -233,7 +236,9 @@ class VoiceOrchestrator:
         if latitude is not None and longitude is not None:
             try:
                 weather_summary = await self.weather_service.get_advisory(latitude, longitude)
-                if not weather_summary.spray_feasible:
+                if weather_summary.simulated:
+                    weather_note = ""  # No live reading, so no advice based on one
+                elif not weather_summary.spray_feasible:
                     weather_note = f" चेतावनी: स्थानीय मौसम अनुसार {weather_summary.advisory}"
                 elif weather_summary.temp_c >= 32.0:
                     weather_note = " मौसम शुष्क है। दोपहर की तेज धूप में छिड़काव न करें, सुबह अथवा सायं काल छिड़काव करें।"
@@ -342,7 +347,10 @@ class VoiceOrchestrator:
         stt_reported = getattr(stt_result, "latency_ms", 0.0) or getattr(stt_result, "processing_time_ms", 0.0)
         stt_latency_ms = max(1.0, float(stt_reported if stt_reported > 0 else elapsed_stt_ms))
 
-        transcript = stt_result.transcript or "मेरी गेहूं की फसल में पीले धब्बे हैं"
+        transcript = (stt_result.transcript or "").strip()
+        if not transcript:
+            # Never answer a question the farmer did not ask
+            raise AudioProcessingError("No speech was heard in the recording.")
 
         # Step 3: Agricultural Reasoning & CIBRC Safety Validation
         start_llm = time.perf_counter()
@@ -467,6 +475,8 @@ class VoiceOrchestrator:
             safety_flag=safety_flag,
             blocked_substances=blocked_substances,
             escalated=escalated,
+            heard_simulated=getattr(stt_result, "is_mock", False) is True,
+            speech_simulated=getattr(tts_result, "is_mock", False) is True,
         )
 
 

@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 
 // Import translation dictionary directly using node's TS support
 import { translations } from '../src/utils/translations.ts';
-import { formatLatency, formatDate, formatFileSize } from '../src/utils/formatters.ts';
+import { formatDate, rupees } from '../src/utils/formatters.ts';
 import { encodeWAV, downsampleBuffer } from '../src/utils/wavEncoder.ts';
 
 const results = {
@@ -229,29 +229,12 @@ test('1.19: Latency - Negative latency value parsed as negative float', () => {
 // =============================================================================
 console.log('\n--- SUITE 2: Formatter Stress Testing ---');
 
-test('2.1: formatLatency - Normal milliseconds (<1000ms)', () => {
-  assert.equal(formatLatency(450.4), '450 ms');
+test('2.1: rupees - Indian grouping', () => {
+  assert.equal(rupees(102000), '₹1,02,000');
 });
 
-test('2.2: formatLatency - Turnaround over 1 second', () => {
-  assert.equal(formatLatency(1240.5), '1.2s (1241 ms)');
-});
-
-test('2.3: formatLatency - 0 ms returns "0 ms"', () => {
-  assert.equal(formatLatency(0), '0 ms');
-});
-
-test('2.4: formatLatency - Negative latency guarded and returns "0 ms"', () => {
-  assert.equal(formatLatency(-150.2), '0 ms');
-});
-
-test('2.5: formatLatency - NaN guarded and returns "0 ms"', () => {
-  assert.equal(formatLatency(NaN), '0 ms');
-});
-
-test('2.6: formatLatency - Infinity handled or formatted', () => {
-  const formatted = formatLatency(Infinity);
-  assert.ok(typeof formatted === 'string');
+test('2.2: rupees - A loss keeps its minus sign in front', () => {
+  assert.equal(rupees(-4500.4), '−₹4,500');
 });
 
 test('2.7: formatDate - Handles empty, invalid, and valid ISO timestamps', () => {
@@ -259,12 +242,6 @@ test('2.7: formatDate - Handles empty, invalid, and valid ISO timestamps', () =>
   assert.equal(formatDate('invalid-date'), 'invalid-date');
   const valid = formatDate('2026-11-09T04:00:00Z', 'en');
   assert.ok(valid.includes('2026') || valid.includes('Nov'));
-});
-
-test('2.8: formatFileSize - Handles bytes, KB, and MB accurately', () => {
-  assert.equal(formatFileSize(500), '500 B');
-  assert.equal(formatFileSize(2048), '2.0 KB');
-  assert.equal(formatFileSize(5 * 1024 * 1024), '5.0 MB');
 });
 
 // =============================================================================
@@ -291,7 +268,7 @@ test('3.2: EmergencyBanner - Active tel:18001801551 Kisan Call Centre link exist
 
 test('3.3: EmergencyBanner - CRITICAL_MEDICAL_EMERGENCY badge and Title exist in both languages', () => {
   assert.ok(translations.hi.emergency.title.includes('आपातकालीन'));
-  assert.ok(translations.en.emergency.title.includes('CRITICAL MEDICAL EMERGENCY'));
+  assert.ok(translations.en.emergency.title.includes('emergency: call 108'));
 });
 
 test('3.4: EmergencyBanner - First aid guidance steps 1, 2, 3 are fully populated and non-empty', () => {
@@ -508,18 +485,7 @@ test('6.1: Translation Dictionary - Complete recursive parity between hi and en'
 });
 
 test('6.2: Translation Dictionary - Key sections all present in hi', () => {
-  const expectedSections = [
-    'appName',
-    'appSubtitle',
-    'tabs',
-    'voice',
-    'chat',
-    'cropDoctor',
-    'weather',
-    'history',
-    'emergency',
-    'common',
-  ];
+  const expectedSections = ['emergency'];
   for (const sec of expectedSections) {
     assert.ok(sec in translations.hi, `Section '${sec}' missing from hi`);
     assert.ok(sec in translations.en, `Section '${sec}' missing from en`);

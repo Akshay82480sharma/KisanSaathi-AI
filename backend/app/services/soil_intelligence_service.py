@@ -55,6 +55,7 @@ class SoilHealthReport:
     npk_ratio_actual: str
     npk_ratio_ideal: str
     summary_hindi: str
+    ph: Optional[float] = None  # Crop ranking needs the tested value, not only its class
 
 
 class SoilIntelligenceService:
@@ -371,6 +372,7 @@ class SoilIntelligenceService:
             npk_ratio_actual=npk_actual,
             npk_ratio_ideal=npk_ideal,
             summary_hindi=summary,
+            ph=ph,
         )
 
 
